@@ -7,13 +7,116 @@
 #menu{padding:clamp(24px,4cqi,56px) clamp(16px,5cqi,64px) 56px}
 #menu>*{position:relative;z-index:2}
 #menu .bggrid{z-index:1}
-.mhead{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end;margin-bottom:24px}
+.mhead{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end;margin-bottom:28px}
 .mhead h1{font:700 clamp(26px,4.4cqi,56px)/1.05 var(--hf);margin:6px 0 10px}
 .mhead p{margin:0;color:var(--mut);max-width:52ch}
 .meta{font:400 11px/1.9 var(--mf);letter-spacing:.14em;color:var(--mut)}.meta b{color:var(--fg);font-weight:500}
-.mgrid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;align-items:start}
-.trkwrap{border:1px solid var(--line);border-radius:6px;background:color-mix(in srgb,var(--surf) 70%,transparent);padding:8px}
-#trk{display:block;width:100%;height:auto;overflow:visible}
+
+/* --- two-column desktop layout: ~74% circuit / ~26% info, aligned tops --- */
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,26%);gap:24px;align-items:start}
+
+/* --- circuit container: strict isolation viewport --- */
+.trkwrap{
+  position:relative;
+  min-width:0;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:color-mix(in srgb,var(--surf) 70%,transparent);
+  padding:10px 12px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.trkstage{
+  position:relative;
+  width:100%;
+  overflow:hidden;                /* hard stop: nothing escapes the circuit window */
+  border-radius:4px;
+  isolation:isolate;
+}
+#trk{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:960 / 600;         /* lock aspect, independent of viewBox math */
+  overflow:hidden;                /* clip camera content to viewBox bounds */
+}
+
+/* --- circuit navigation bar (header row + progress bar beneath) --- */
+.cnav{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:auto auto;
+  gap:10px 16px;
+  align-items:center;
+  padding:4px 2px 12px;
+  border-bottom:1px solid var(--line);
+}
+.cnav-prog{
+  grid-column:1;
+  grid-row:1;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:4px 14px;
+  min-width:0;
+}
+.cnav-lbl{font:500 9.5px var(--mf);letter-spacing:.18em;color:var(--mut)}
+.cnav-count{font:600 15px var(--mf);letter-spacing:.1em;color:var(--fg)}
+.cnav-name{
+  font:500 11px var(--mf);
+  letter-spacing:.14em;
+  color:var(--red);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  min-width:0;max-width:100%;
+}
+.cnav-ctl{grid-column:2;grid-row:1;display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.cnav-ctl button{
+  min-height:32px;
+  padding:0 12px;
+  border:1px solid var(--line);
+  border-radius:2px;
+  background:transparent;
+  font:500 10px var(--mf);
+  letter-spacing:.14em;
+  color:var(--fg);
+  transition:border-color .2s,color .2s,background .2s;
+}
+.cnav-ctl button:hover:not(:disabled){border-color:var(--red);color:var(--red)}
+.cnav-ctl button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.cnav-ctl button:disabled{opacity:.35;cursor:default}
+.cnav-bar{
+  grid-column:1 / -1;
+  grid-row:2;
+  display:grid;
+  grid-template-columns:repeat(9,minmax(0,1fr));
+  gap:3px;
+  height:4px;
+}
+.cnav-bar i{display:block;background:var(--line);transition:background .25s}
+.cnav-bar i.pv{background:color-mix(in srgb,var(--olive) 75%,transparent)}
+.cnav-bar i.on{background:var(--red);box-shadow:0 0 6px color-mix(in srgb,var(--red) 60%,transparent)}
+
+/* --- first-visit hint --- */
+.trk-hint{
+  position:absolute;
+  right:12px;bottom:12px;
+  z-index:4;
+  display:grid;gap:4px;
+  padding:9px 12px;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  border:1px solid var(--red);
+  border-left-width:3px;
+  border-radius:3px;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  pointer-events:none;
+  opacity:0;visibility:hidden;transform:translateY(6px);
+  transition:opacity .35s,transform .35s,visibility .35s;
+  max-width:calc(100% - 24px);
+}
+.trk-hint.show{opacity:1;visibility:visible;transform:none}
+.trk-hint strong{font:600 10.5px var(--mf);letter-spacing:.14em;color:var(--fg)}
+.trk-hint small{font:500 9px var(--mf);letter-spacing:.12em;color:var(--mut)}
 
 /* --- Silverstone circuit (layers: shadow, pit, border, surface, sectors, route, labels) --- */
 .t-sh{fill:none;stroke:#000;stroke-width:34;opacity:.45;filter:blur(7px)}
@@ -30,28 +133,54 @@
 .sn{fill:var(--mut);font:400 7px var(--mf);letter-spacing:.24em;text-anchor:middle;opacity:.55}.pl{fill:var(--mut);font:400 6.5px var(--mf);letter-spacing:.16em;opacity:.8}
 .cn circle{fill:var(--surf);stroke:var(--tbord);stroke-width:1}.cn text{fill:var(--mut);font:500 7.6px var(--mf);text-anchor:middle}
 .inf text{fill:var(--mut);font:400 9px var(--mf);letter-spacing:.1em}.inf .h{fill:var(--fg);font-weight:500}.inf rect{fill:var(--red)}.inf circle{fill:var(--olive);animation:sb-pulse 2s infinite}
-.ld{stroke:var(--tinact);stroke-width:1;stroke-dasharray:3 3;pointer-events:none;transition:stroke .2s}.ad{fill:var(--tinact);pointer-events:none;transition:fill .2s}
-.cp:hover .ld,.cp.hov .ld,.cp.sel .ld{stroke:var(--red)}.cp:hover .ad,.cp.hov .ad,.cp.sel .ad{fill:var(--red)}
+.ld{stroke:var(--tinact);stroke-width:1;stroke-dasharray:3 3;pointer-events:none;transition:stroke .2s,stroke-width .2s}
+.ad{fill:var(--tinact);pointer-events:none;transition:fill .2s}
+.cp:hover .ld,.cp.hov .ld,.cp.sel .ld{stroke:var(--red)}
+.cp.sel .ld{stroke-width:1.8}
+.cp:hover .ad,.cp.hov .ad,.cp.sel .ad{fill:var(--red)}
 .tdot{fill:var(--red);filter:drop-shadow(0 0 6px var(--red))}
 .minibox{display:none;margin:0 0 18px;border:1px solid var(--line);border-radius:6px;background:color-mix(in srgb,var(--surf) 70%,transparent);padding:10px 10px 8px}
 #mini{display:block;width:100%;height:auto}.minibox p{margin:6px 0 0;font:400 10px var(--mf);letter-spacing:.14em;color:var(--mut);text-align:center}
 .md{fill:var(--tinact);stroke:var(--bg);stroke-width:3;transition:.2s}.md.sel{fill:var(--red);r:17px}
 
-/* --- checkpoints (SVG links) --- */
+/* --- checkpoints (SVG) --- */
 .cp{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
-.cin{transform-box:fill-box;transform-origin:center;transition:transform .2s}
-.bd{fill:var(--surf);stroke:var(--mut);stroke-width:1.5;transition:.2s}
-.n{fill:var(--fg);font:500 11px var(--mf);text-anchor:middle}
-.lb{fill:var(--mut);font:500 9.5px var(--mf);text-anchor:middle;letter-spacing:.1em;transition:fill .2s}
-.halo{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:50 107;opacity:0;transform-box:fill-box;transform-origin:center}
-.cp:hover .cin,.cp.hov .cin{transform:scale(1.14)}
-.cp:hover .bd,.cp.hov .bd{stroke:var(--red)}
-.cp.sel .bd{fill:var(--red);stroke:var(--red)}.cp.sel .n{fill:#fff}.cp.sel .lb{fill:var(--red)}
-.cp:hover .halo,.cp.hov .halo,.cp.sel .halo{opacity:1;animation:sb-spin 2s linear infinite}
-.cp:focus-visible .bd{stroke:var(--fg);stroke-width:3}
+.cin{transform-box:fill-box;transform-origin:center;transition:transform .22s ease}
+.bd{fill:var(--surf);stroke:color-mix(in srgb,var(--fg) 55%,var(--mut));stroke-width:1.8;transition:fill .2s,stroke .2s,filter .2s}
+.n{fill:var(--fg);font:600 12px var(--mf);text-anchor:middle;paint-order:stroke;stroke:var(--surf);stroke-width:2.2px}
+.lb{fill:var(--mut);font:600 9.5px var(--mf);text-anchor:middle;letter-spacing:.1em;paint-order:stroke;stroke:var(--bg);stroke-width:2.6px;opacity:.85;transition:fill .2s,opacity .2s}
+.halo{fill:none;stroke:var(--red);stroke-width:1.8;stroke-dasharray:48 110;opacity:0;transform-box:fill-box;transform-origin:center}
+.pulse{fill:none;stroke:var(--red);stroke-width:1.4;opacity:0;transform-box:fill-box;transform-origin:center;pointer-events:none}
 
-/* --- desktop preview panel --- */
-#panel{border:1px solid var(--line);border-left:3px solid var(--red);border-radius:4px;background:var(--surf);padding:22px;position:sticky;top:calc(var(--hh) + 16px + env(safe-area-inset-top,0px))}
+.cp:hover .cin,.cp.hov .cin{transform:scale(1.1)}
+.cp:hover .bd,.cp.hov .bd{stroke:var(--red);filter:drop-shadow(0 0 4px color-mix(in srgb,var(--red) 60%,transparent))}
+.cp.sel .cin{transform:scale(1.3)}
+.cp.sel:hover .cin,.cp.sel.hov .cin{transform:scale(1.36)}
+.cp.sel .bd{fill:var(--red);stroke:var(--red);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--red) 65%,transparent))}
+.cp.sel .n{fill:#fff;stroke:transparent}
+.cp.sel .lb{fill:var(--red);opacity:1}
+.cp.vis:not(.sel):not(:hover):not(.hov) .bd{stroke:color-mix(in srgb,var(--olive) 65%,var(--mut))}
+.cp.vis:not(.sel):not(:hover):not(.hov) .n{fill:var(--olive)}
+
+.cp:hover .halo,.cp.hov .halo,.cp.sel .halo{opacity:1;animation:sb-spin 2s linear infinite}
+.cp.intro .bd{stroke:var(--red)}
+.cp.intro .halo{opacity:1;animation:sb-spin 2.4s linear infinite}
+.cp.intro .pulse{animation:cp-pulse 1.6s ease-out infinite}
+@keyframes cp-pulse{0%{transform:scale(1);opacity:.85}100%{transform:scale(1.8);opacity:0}}
+.cp:focus-visible .bd{stroke:var(--fg);stroke-width:2.6;stroke-opacity:1}
+.cp:focus-visible .halo{opacity:1}
+
+/* --- desktop information panel --- */
+#panel{
+  border:1px solid var(--line);
+  border-left:3px solid var(--red);
+  border-radius:4px;
+  background:var(--surf);
+  padding:22px;
+  position:sticky;
+  top:calc(var(--hh) + 16px + env(safe-area-inset-top,0px));
+  min-width:0;
+}
 #panel h2{font:700 22px/1.15 var(--hf);margin:6px 0 12px}
 #panel p{margin:0 0 12px;color:var(--mut);font-size:14px}
 #panel .mono{font:500 11px var(--mf);letter-spacing:.14em}
@@ -60,7 +189,7 @@
 .open-link{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;padding:0 16px;border:1px solid var(--red);border-radius:3px;font:500 11px var(--mf);letter-spacing:.14em;color:var(--fg);text-decoration:none;transition:background .2s}
 .open-link:hover{background:color-mix(in srgb,var(--red) 18%,transparent)}
 
-/* --- mobile module list (alternative to the circuit) --- */
+/* --- mobile module list --- */
 #mlist{display:none;list-style:none;margin:0;padding:0;position:relative}
 #mlist::before{content:"";position:absolute;left:21px;top:22px;bottom:22px;width:2px;background:var(--line)}
 .mi{position:relative}
@@ -82,5 +211,24 @@
 .reveal .sx,.reveal .sec{animation:sb-fade .6s 1s both}
 .reveal .cn,.reveal .inf{animation:sb-fade .5s 1.2s both}
 
-@container (max-width:1000px){.mgrid{grid-template-columns:1fr}#panel{position:static}.cn:not(.k),.sn,.pl{display:none}.cn.k text{font-size:9.5px}}
-@container (max-width:760px){.trkwrap,#panel{display:none}#mlist{display:block}.mhead{margin-bottom:16px}.meta{display:none}.minibox{display:block}}
+/* --- responsive --- */
+@container (max-width:1000px){
+  .mgrid{grid-template-columns:1fr}
+  #panel{position:static}
+  .cn:not(.k),.sn,.pl{display:none}
+  .cn.k text{font-size:9.5px}
+  .cnav{grid-template-columns:1fr;grid-template-rows:auto auto auto}
+  .cnav-ctl{grid-column:1;grid-row:2;justify-content:flex-start}
+  .cnav-bar{grid-row:3}
+}
+@container (max-width:760px){
+  .trkwrap,#panel{display:none}
+  #mlist{display:block}
+  .mhead{margin-bottom:16px}
+  .meta{display:none}
+  .minibox{display:block}
+}
+@media (prefers-reduced-motion:reduce){
+  .cp.intro .pulse,.cp.intro .halo,.cp.sel .halo{animation:none!important}
+  .trk-hint{transition:none!important}
+}
