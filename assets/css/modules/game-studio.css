@@ -1,0 +1,88 @@
+/* SHADOWBORN — GAME-STUDIO (module 07)
+   Module-specific styles only. Every selector is scoped under .m07; colours and fonts come from tokens.css.
+   (Header, navigation, theme and preview styles live in the shared stylesheets.) */
+.m07{color:var(--fg);font:400 16px/1.6 var(--bf);overflow-x:hidden}
+.m07 *{box-sizing:border-box;margin:0}
+.m07 button,.m07 a{font:inherit;color:inherit}
+.m07 .frame{container:f/inline-size;background:var(--bg);margin:0 auto;width:100%;max-width:100%;min-height:100vh;transition:max-width .3s}
+.m07 .mono{font-family:var(--mf);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.m07 .wrap{padding:0 clamp(16px,4cqw,56px)}
+.m07 .hero{padding:clamp(32px,6cqw,72px) clamp(16px,4cqw,56px) 28px}
+.m07 .hero h1{font:700 clamp(1.9rem,6.2cqw,4rem)/1.05 var(--hf);letter-spacing:-.01em;max-width:18ch;margin:14px 0}
+.m07 .hero p{color:var(--mut);max-width:60ch}
+.m07 .ident{display:flex;flex-wrap:wrap;gap:8px 20px}
+.m07 .ident b{color:var(--red);font-weight:500}
+.m07 .stage{position:relative;background:#05080A;border:1px solid var(--line);aspect-ratio:16/9;min-height:320px;overflow:hidden}
+.m07 .stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#05080A}
+.m07 .stage:fullscreen{aspect-ratio:auto;border:0}
+@container f (max-width:640px){.m07 .stage{aspect-ratio:16/10;min-height:0}}
+.m07 .layer{position:absolute;inset:0;display:grid;place-content:center;gap:14px;text-align:center;padding:24px;background:color-mix(in srgb,#05080A 88%,transparent);color:#E9ECE8;z-index:2}
+.m07 .layer[hidden]{display:none}
+.m07 .layer p{max-width:44ch;color:#AAB6B0;margin-inline:auto}
+.m07 .spin{width:34px;height:34px;border:2px solid #344047;border-top-color:var(--red);border-radius:50%;margin:0 auto;animation:sp .9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.m07 .picker{align-content:start;place-content:start stretch;text-align:left;overflow:auto}
+.m07 .picker button{display:block;width:100%;text-align:left;background:#151C20;border:1px solid #344047;padding:12px 14px;margin-top:8px;cursor:pointer;color:#E9ECE8}
+.m07 .picker button[aria-current=true]{border-color:var(--red)}
+.m07 .picker b{font-family:var(--hf);letter-spacing:.04em}
+.m07 .notice{position:absolute;left:0;right:0;bottom:0;z-index:3;background:color-mix(in srgb,#05080A 94%,transparent);border-top:1px solid var(--red);color:#E9ECE8;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.m07 .notice[hidden]{display:none}
+.m07 .notice>div:first-child{flex:1 1 260px}
+.m07 .notice b{font-family:var(--hf)}
+.m07 .notice p{color:#AAB6B0;font-size:.88rem}
+.m07 .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0}
+.m07 .btn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;background:var(--surf);border:1px solid var(--line);cursor:pointer;text-decoration:none;font:500 .7rem var(--mf);letter-spacing:.1em;text-transform:uppercase}
+.m07 .btn:hover:not(:disabled){border-color:var(--mut)}
+.m07 .btn:disabled{opacity:.45;cursor:not-allowed}
+.m07 .btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.m07 .status{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--fg)}
+.m07 .status::before{content:"";width:8px;height:8px;background:var(--mut)}
+.m07 .status[data-s=ready]::before{background:var(--olive)}
+.m07 .status[data-s=loading]::before{background:var(--red);animation:bl 1s steps(2) infinite}
+.m07 .status[data-s=tab]::before,.m07 .status[data-s=loaded]::before{background:#d6a23a}
+.m07 .status[data-s=error]::before{background:var(--red)}
+@keyframes bl{50%{opacity:.2}}
+.m07 .hint{padding-bottom:6px}
+.m07 .mnote{display:none}
+@container f (max-width:640px){.m07 .mnote{display:block}
+.m07 .status{margin-left:0;width:100%}}
+.m07 .sec{padding:clamp(32px,6cqw,64px) 0 0}
+.m07 .sec h2{font:700 clamp(1.4rem,3.6cqw,2.2rem)/1.15 var(--hf);margin:6px 0 20px}
+.m07 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.m07 .card{background:var(--surf);border:1px solid var(--line);display:flex;flex-direction:column;transition:border-color .2s}
+.m07 .card[aria-current=true]{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
+.m07 .art{aspect-ratio:16/9;background:var(--steel);color:var(--mut);border-bottom:1px solid var(--line)}
+.m07 .art svg{width:100%;height:100%;display:block}
+.m07 .cb{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.m07 .cb h3{font:700 1.25rem var(--hf);letter-spacing:.04em}
+.m07 .cb p{color:var(--mut);font-size:.92rem;flex:1}
+.m07 .live{display:flex;align-items:center;gap:6px;color:var(--olive)}
+.m07 .live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--olive)}
+.m07 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.m07 .src{color:var(--mut);font:500 .7rem var(--mf);letter-spacing:.1em;text-transform:uppercase;padding:9px 4px}
+.m07 .src:hover{color:var(--fg)}
+.m07 .info{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;border:1px solid var(--line);background:var(--surf);padding:clamp(16px,3cqw,32px)}
+@container f (max-width:720px){.m07 .info{grid-template-columns:1fr}}
+.m07 .info h2{margin:6px 0 10px}
+.m07 .info p{color:var(--mut);max-width:56ch}
+.m07 dl{display:grid;gap:12px;align-content:start}
+.m07 dt{margin-bottom:2px}
+.m07 dd{word-break:break-all;font-size:.88rem}
+.m07 dd a{color:var(--fg)}
+.m07 .eyebrow{margin:0;color:var(--red);letter-spacing:.18em}
+.m07 .sec h2.sec-title{font:700 clamp(1.9rem,5.4cqw,3.4rem)/1.02 var(--hf);letter-spacing:-.01em;text-transform:uppercase;margin:10px 0 clamp(20px,3.4cqw,32px);text-wrap:balance}
+.m07 .sec-last{padding-bottom:clamp(40px,7cqw,88px)}
+.m07 .intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5cqw,72px);align-items:end;border-top:1px solid var(--line);padding-top:clamp(28px,5cqw,56px)}
+.m07 .intro .sec-title{margin-bottom:0}
+.m07 .intro p.intro-copy{font-size:1.05rem;line-height:1.7;max-width:56ch;margin:0;padding-bottom:.35rem}
+@container f (max-width:720px){.m07 .intro{grid-template-columns:1fr}}
+.m07 .intro p{color:var(--mut)}
+.m07 footer{margin-top:64px;padding:24px 0;border-top:1px solid var(--line)}
+.m07 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.m07 .frame.immersive .hide-im{display:none}
+@container f (min-width:641px){.m07 .frame.immersive .stage{aspect-ratio:auto;height:calc(100svh - 150px);min-height:300px}}
+@media (prefers-reduced-motion:reduce){.m07 *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* consistent side gutters for every Game Studio section (the section padding shorthand above had zeroed them) */
+.m07 section.wrap{padding-left:clamp(16px,4cqw,56px);padding-right:clamp(16px,4cqw,56px)}
+.m07 .intro p.eyebrow{color:var(--red);font-size:.72rem;line-height:1.5;margin:0}

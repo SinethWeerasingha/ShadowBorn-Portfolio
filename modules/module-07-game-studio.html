@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Game Studio — Module 07 · SHADOWBORN</title>
+<meta name="description" content="Module 07: playable games and interactive experiments.">
+<script src="../assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/global.css">
+<link rel="stylesheet" href="../assets/css/navigation.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/modules/game-studio.css">
+</head>
+<body data-nav="explore" data-module="7">
+<a class="skip-link" href="#content">Skip to content</a>
+<div id="app">
+<header id="hd">
+  <a class="logo" href="../index.html" aria-label="SHADOWBORN, return to landing page"><b>SHADOWBORN</b><small>PERSONAL ENGINEERING SYSTEM</small></a>
+  <nav class="nav" aria-label="Primary"><a href="../index.html" data-nav="home"><i>01 /</i>HOME</a><a href="../explore.html" data-nav="explore"><i>02 /</i>EXPLORE</a><a href="../modules/module-08-contact.html" data-nav="contact"><i>03 /</i>CONTACT</a></nav>
+  <div class="ctl">
+    <div class="seg2" role="group" aria-label="Preview mode" id="sb-preview">
+      <button type="button" data-pv="d" aria-pressed="true" aria-label="Desktop preview">▭<em>DESKTOP</em></button>
+      <button type="button" data-pv="m" aria-pressed="false" aria-label="Mobile preview">▯<em>MOBILE</em></button>
+    </div>
+    <div class="seg2" role="group" aria-label="Theme" id="sb-theme">
+      <button type="button" data-th="dark" aria-pressed="true" aria-label="Dark theme">☾<em>DARK</em></button>
+      <button type="button" data-th="light" aria-pressed="false" aria-label="Light theme">☀<em>LIGHT</em></button>
+    </div>
+    <span class="stat" title="SHADOWBORN ONLINE"><i class="dot"></i><em>SHADOWBORN ONLINE</em></span>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Open navigation menu"><span></span></button>
+  </div>
+  <div class="mnav" id="mnav" hidden>
+    <a href="../index.html" data-nav="home"><i>01 /</i>HOME</a><a href="../explore.html" data-nav="explore"><i>02 /</i>EXPLORE</a><a href="../modules/module-08-contact.html" data-nav="contact"><i>03 /</i>CONTACT</a>
+    <span class="stat"><i class="dot"></i><em>SHADOWBORN ONLINE</em></span>
+  </div>
+</header>
+<div class="sb-top">
+  <nav class="sb-crumb" aria-label="Breadcrumb"><ol><li>SHADOWBORN</li><li>COMMAND ROUTE</li><li aria-current="page">MODULE 07 / GAME STUDIO</li></ol></nav>
+  <div class="sb-row"><a class="sb-lnk" href="../explore.html#module-07">[ ← BACK TO SILVERSTONE CIRCUIT ]</a><a class="sb-lnk" href="module-08-contact.html" rel="next">[ NEXT MODULE: 08 / CONTACT → ]</a></div>
+</div>
+<div class="module m07" id="content">
+<div class="frame" id="frame">
+<main id="top">
+ <section class="wrap hero hide-im">
+  <h1>DESIGNED TO BE PLAYED. BUILT TO BE EXPERIENCED.</h1>
+  <p>Experiments in gameplay, systems, mechanics, and interactive worlds. Explore the games I’ve built and experience them directly.</p>
+ </section>
+
+ <section class="wrap" aria-label="Game player">
+  <div class="stage" id="stage">
+   <!-- game iframe is created by PlayerController.load() -->
+   <div class="layer" id="loading" role="status"><div class="spin"></div><h3 id="lTitle" style="font-family:var(--hf)">LOADING…</h3><p id="lMsg">Connecting to the hosted game.</p><div class="row" style="justify-content:center"><a class="btn" data-act="tab" target="_blank" rel="noopener noreferrer">OPEN GAME IN NEW TAB</a></div></div>
+   <div class="notice" id="notice" hidden role="alert"><div><b id="nTitle"></b><p id="nMsg"></p></div><div class="row"><a class="btn primary" data-act="tab" target="_blank" rel="noopener noreferrer">OPEN GAME IN NEW TAB</a><button class="btn" type="button" data-act="reload">TRY AGAIN</button><button class="btn" type="button" data-act="dismiss">DISMISS</button></div></div>
+   <div class="layer picker" id="picker" hidden><div class="row" style="justify-content:space-between"><span class="mono">SELECT ANOTHER GAME</span><button class="btn" type="button" data-act="closepicker">CLOSE</button></div><div id="pickerList"></div></div>
+  </div>
+  <div class="controls">
+   <button class="btn" type="button" id="fs" data-act="fs">FULLSCREEN</button>
+   <a class="btn primary" data-act="tab" target="_blank" rel="noopener noreferrer">OPEN IN NEW TAB</a>
+   <button class="btn" type="button" data-act="reload">RELOAD GAME</button>
+   <button class="btn" type="button" data-act="picker">SELECT ANOTHER GAME</button>
+   <button class="btn" type="button" id="im" data-act="immersive" aria-pressed="false">IMMERSIVE MODE</button>
+   <span class="mono status" id="status" data-s="loading" aria-live="polite">LOADING</span>
+  </div>
+  <p class="mono hint">If the game does not appear, launch it in a new tab. Click the game once to give it keyboard focus.</p>
+  <p class="mono hint mnote">These games are built for landscape play. Rotate your phone, use Fullscreen, or open the game in a new tab. Mobile support varies by game.</p>
+ </section>
+
+ <section class="wrap sec hide-im" id="explore">
+  <p class="eyebrow mono">GAME LIBRARY</p>
+  <h2 class="sec-title">CHOOSE A GAME</h2>
+  <div class="cards" id="cards"></div>
+ </section>
+
+ <section class="wrap sec hide-im" aria-label="Selected game">
+  <div class="info" id="info">
+   <div><div class="mono" id="iCat"></div><h2 id="iTitle"></h2><p id="iDesc"></p>
+    <div class="row" style="margin-top:20px"><button class="btn primary" type="button" data-act="playnow">PLAY NOW</button><a class="btn" id="iSrc" target="_blank" rel="noopener noreferrer">VIEW SOURCE CODE</a></div></div>
+   <dl><div><dt class="mono">LIVE GAME URL</dt><dd><a id="iPlay" target="_blank" rel="noopener noreferrer"></a></dd></div>
+    <div><dt class="mono">GITHUB REPOSITORY</dt><dd><a id="iRepo" target="_blank" rel="noopener noreferrer"></a></dd></div>
+    <div><dt class="mono">BUILD</dt><dd class="live mono">LIVE BUILD</dd></div></dl>
+  </div>
+ </section>
+
+ <section class="wrap sec sec-last hide-im">
+  <div class="intro">
+   <div class="intro-head"><p class="eyebrow mono">INTERACTIVE PROJECTS / LIVE BUILDS</p><h2 class="sec-title">FROM IDEAS TO INTERACTIVE WORLDS.</h2></div>
+   <p class="intro-copy">Game development is where programming, systems thinking, creativity, and experimentation meet. This studio is a collection of games and interactive projects I’ve built, where ideas become experiences you can actually play.</p>
+  </div>
+ </section>
+</main>
+
+<footer class="hide-im" id="contact"><div class="wrap mono"><span>SHADOWBORN / MODULE 07 / GAME STUDIO</span><span>LIVE BUILDS</span></div></footer>
+</div>
+</div>
+<nav class="modnav" aria-label="Module navigation" data-modnav><a class="mn-prev" href="module-06-photography.html" rel="prev"><small>← Previous module</small><b>06 / PHOTOGRAPHY</b></a><a class="mn-explore" href="../explore.html#module-07"><small>Explore</small><b>Silverstone circuit</b></a><a class="mn-home" href="../index.html"><small>Home</small><b>Landing page</b></a><a class="mn-next" href="module-08-contact.html" rel="next"><small>Next module →</small><b>08 / CONTACT</b></a></nav>
+<footer class="sb-footer"><span>SHADOWBORN / MODULE 07 / GAME STUDIO</span><span>THINK BEYOND. BUILD WHAT’S NEXT.</span></footer>
+</div>
+
+<script defer src="../assets/js/config.js"></script>
+<script defer src="../assets/js/navigation.js"></script>
+<script defer src="../assets/js/preview.js"></script>
+<script defer src="../assets/js/modules/game-studio.js"></script>
+</body>
+</html>

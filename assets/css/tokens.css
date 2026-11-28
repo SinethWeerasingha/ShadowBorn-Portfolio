@@ -1,0 +1,58 @@
+/* =====================================================================
+   SHADOWBORN — design tokens (single source of truth)
+   Loaded first on every page. Nothing else may redefine these colours or fonts.
+   Long names follow the brand spec; the short aliases (--surf --steel --fg --mut --red --olive)
+   are what the component and module stylesheets consume.
+   ===================================================================== */
+:root{
+  /* colour — dark theme (default) */
+  --bg:#0B0F12;
+  --bg-secondary:#151C20;
+  --surface:#263139;
+  --text-primary:#E9ECE8;
+  --text-secondary:#AAB6B0;
+  --accent-red:#E34234;
+  --accent-olive:#78865A;
+  --line:#344047;
+  --nav:rgba(21,28,32,.78);
+
+  /* short aliases */
+  --surf:var(--bg-secondary);
+  --steel:var(--surface);
+  --fg:var(--text-primary);
+  --mut:var(--text-secondary);
+  --red:var(--accent-red);
+  --olive:var(--accent-olive);
+
+  /* Silverstone circuit (Explore page + landing) */
+  --track:#10161a;--tsurf:#20272D;--tbord:#657079;--tinact:#56616A;
+  --s1:#C8473B;--s2:#4F8FB0;--s3:#C4A24A;
+
+  /* typography */
+  --hf:'Space Grotesk',system-ui,sans-serif;   /* headings */
+  --bf:'Inter',system-ui,sans-serif;           /* body */
+  --mf:'IBM Plex Mono',ui-monospace,Menlo,monospace; /* technical information */
+
+  /* spacing, borders, motion */
+  --hh:72px;                 /* global header height */
+  --sp-1:.5rem;--sp-2:1rem;--sp-3:1.5rem;--sp-4:2.5rem;--sp-5:4rem;
+  --bw:1px;                  /* border width */
+  --radius:4px;
+  --ease:cubic-bezier(.22,1,.36,1);
+
+  color-scheme:dark;
+}
+:root[data-theme=light]{
+  --bg:#F1F2ED;
+  --bg-secondary:#FFFFFF;
+  --surface:#DCE1DF;
+  --text-primary:#20272B;
+  --text-secondary:#606A6D;
+  --accent-red:#CF382B;
+  --accent-olive:#65734D;
+  --line:#C3CBC8;
+  --nav:rgba(255,255,255,.82);
+  --track:#E4E8E5;--tsurf:#DCE1DF;--tbord:#606A6D;--tinact:#A3AAA9;
+  --s1:#C44236;--s2:#3D7C9B;--s3:#A8862E;
+  color-scheme:light;
+}

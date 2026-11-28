@@ -1,0 +1,29 @@
+/* =====================================================================
+   SHADOWBORN — reusable components shared by several pages
+   (technical grid background, image placeholder, toast, status labels, buttons)
+   ===================================================================== */
+.mono,.mono *{font-family:var(--mf)}
+
+/* technical grid backdrop used on landing and explore */
+.bggrid{position:absolute;inset:0;z-index:1;opacity:.28;pointer-events:none;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px;-webkit-mask-image:radial-gradient(ellipse at 60% 50%,#000 20%,transparent 78%);mask-image:radial-gradient(ellipse at 60% 50%,#000 20%,transparent 78%)}
+
+/* image placeholder: shows category, expected file and location. Never replaces the layout box. */
+.sb-ph{position:relative;display:grid;align-content:center;justify-items:center;gap:.35rem;text-align:center;padding:1rem;width:100%;aspect-ratio:var(--ratio,16/10);border:1px dashed var(--line);background:repeating-linear-gradient(135deg,transparent 0 12px,color-mix(in srgb,var(--line) 55%,transparent) 12px 13px),var(--surf);color:var(--mut);font:500 .68rem/1.6 var(--mf);letter-spacing:.1em;text-transform:uppercase}
+.sb-ph b{color:var(--red);letter-spacing:.16em}
+.sb-ph code{font:inherit;color:var(--fg);text-transform:none;letter-spacing:.04em;overflow-wrap:anywhere}
+.sb-ph small{font:inherit;opacity:.7}
+
+/* buttons / links */
+.sb-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid var(--line);border-radius:3px;font:500 11px var(--mf);letter-spacing:.14em;text-transform:uppercase;color:var(--fg);text-decoration:none;transition:border-color .2s,background .2s}
+.sb-btn:hover{border-color:var(--red)}
+.sb-btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+
+/* status indicator + toast */
+.sb-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--olive);box-shadow:0 0 8px var(--olive)}
+.sb-toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;background:var(--surf);border:1px solid var(--olive);border-radius:4px;padding:10px 16px;font:500 11px var(--mf);letter-spacing:.14em;text-align:center;opacity:0;pointer-events:none;max-width:92vw;color:var(--fg)}
+.sb-toast.show{animation:sb-toast 2.6s both}
+@keyframes sb-toast{0%{opacity:0}12%,80%{opacity:1}100%{opacity:0}}
+@keyframes sb-rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes sb-fade{from{opacity:0}}
+@keyframes sb-spin{to{transform:rotate(360deg)}}
+@keyframes sb-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}

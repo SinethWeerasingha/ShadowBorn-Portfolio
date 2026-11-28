@@ -1,0 +1,63 @@
+/* =====================================================================
+   SHADOWBORN — global header, mobile menu, breadcrumbs, module navigation
+   Everything is prefixed with #hd / .sb-* so module stylesheets cannot collide with it.
+   ===================================================================== */
+#hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;height:var(--hh);display:flex;align-items:center;gap:20px;padding:0 24px;background:var(--nav);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:sb-down .6s both}
+#hd a{color:inherit;text-decoration:none}
+#hd .logo{display:flex;flex-direction:column;text-align:left;line-height:1.1;color:var(--fg)}
+#hd .logo b{font:700 19px var(--hf);letter-spacing:.14em}
+#hd .logo small{font:400 9px var(--mf);letter-spacing:.18em;color:var(--mut);margin-top:3px}
+#hd .nav{display:flex;gap:6px;margin-inline:auto}
+#hd .nav a,#hd .mnav a{position:relative;display:inline-flex;align-items:center;font:500 12px var(--mf);letter-spacing:.12em;padding:10px 14px;color:var(--mut);transition:color .2s}
+#hd .nav a i,#hd .mnav a i{font-style:normal;color:var(--red);margin-right:4px}
+#hd .nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:2px;background:var(--red);transform:scaleX(0);transition:transform .25s}
+#hd .nav a:hover,#hd .nav a[aria-current],#hd .mnav a[aria-current]{color:var(--fg)}
+#hd .nav a[aria-current]::after,#hd .nav a:hover::after{transform:scaleX(1)}
+#hd .ctl{display:flex;align-items:center;gap:12px}
+#hd .seg2{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+#hd .seg2 button{min-width:36px;height:34px;padding:0 9px;font:500 10px var(--mf);letter-spacing:.1em;color:var(--mut);display:flex;align-items:center;gap:6px;transition:.2s}
+#hd .seg2 button[aria-pressed=true]{background:var(--red);color:#fff}
+#hd .seg2 button:not([aria-pressed=true]):hover{color:var(--fg);background:var(--steel)}
+#hd .seg2 em,#hd .stat em{display:none;font-style:normal}
+#hd .stat{display:flex;align-items:center;gap:7px;font:400 10px var(--mf);letter-spacing:.12em;color:var(--mut)}
+#hd .dot{width:7px;height:7px;border-radius:50%;background:var(--olive);box-shadow:0 0 8px var(--olive);animation:sb-pulse 2s infinite}
+#hd .burger{display:none;width:44px;height:44px;position:relative;border:1px solid var(--line);border-radius:4px}
+#hd .burger span,#hd .burger span::before,#hd .burger span::after{position:absolute;left:12px;width:18px;height:2px;background:var(--fg);content:"";transition:.25s}
+#hd .burger span{top:20px}#hd .burger span::before{top:-6px;left:0}#hd .burger span::after{top:6px;left:0}
+#hd .burger[aria-expanded=true] span{background:transparent}
+#hd .burger[aria-expanded=true] span::before{top:0;transform:rotate(45deg)}
+#hd .burger[aria-expanded=true] span::after{top:0;transform:rotate(-45deg)}
+#hd .mnav{position:absolute;top:100%;left:0;right:0;background:var(--surf);border-bottom:1px solid var(--line);padding:8px 16px 14px;display:flex;flex-direction:column}
+#hd .mnav a{min-height:48px;border-bottom:1px solid var(--line)}
+#hd .mnav .stat{margin-top:12px}#hd .mnav .stat em{display:inline}
+
+@container (min-width:1300px){#hd .seg2 em,#hd .stat em{display:inline}}
+@container (max-width:1100px){#hd .logo small{display:none}}
+@container (max-width:860px){#hd .nav{display:none}#hd .burger{display:block}#hd .ctl{margin-left:auto}#hd{padding:0 14px}}
+@container (max-width:760px){#hd .ctl{gap:8px}}
+@container (max-width:420px){#hd .logo b{font-size:15px;letter-spacing:.08em}#hd .ctl{gap:6px}#hd .seg2 button{min-width:30px;padding:0 6px}#hd{padding:0 10px;gap:8px}}
+@media (max-width:600px){#hd #sb-preview{display:none}}
+@keyframes sb-down{from{transform:translateY(-100%);opacity:0}}
+@keyframes sb-pulse{50%{opacity:.35}}
+
+/* shared module top navigation: breadcrumb + back / next links (reference design: Module 01) */
+.sb-top{max-width:1240px;margin:0 auto;padding:18px clamp(16px,4cqi,48px);display:flex;flex-direction:column;gap:12px;position:relative;z-index:2}
+.sb-top .sb-crumb{margin:0;font:500 .72rem/1.5 var(--mf);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.sb-top .sb-crumb ol{display:flex;flex-wrap:wrap;gap:0 .6em;margin:0;padding:0;list-style:none}
+.sb-top .sb-crumb li+li::before{content:"/";margin-right:.6em;color:var(--mut)}
+.sb-top .sb-crumb [aria-current]{color:var(--red)}
+.sb-top .sb-row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.sb-top .sb-lnk{display:inline-block;font:500 .74rem/1.5 var(--mf);letter-spacing:.1em;text-transform:uppercase;color:var(--fg);text-decoration:none;border-bottom:1px solid var(--red);padding:4px 0;transition:color .2s}
+.sb-top .sb-lnk:hover,.sb-top .sb-lnk:focus-visible{color:var(--red)}
+@container (max-width:520px){.sb-top .sb-row{flex-direction:column;align-items:flex-start;gap:8px}}
+
+/* module navigation: previous / explore / home / next */
+.modnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.modnav a{display:flex;flex-direction:column;gap:4px;justify-content:center;min-height:76px;padding:16px clamp(14px,3cqi,32px);background:var(--surf);color:var(--fg);text-decoration:none;transition:background .2s,box-shadow .2s}
+.modnav a:hover,.modnav a:focus-visible{background:var(--steel);box-shadow:inset 0 -2px 0 var(--red)}
+.modnav small{font:500 10px var(--mf);letter-spacing:.16em;color:var(--mut);text-transform:uppercase}
+.modnav b{font:600 .95rem/1.25 var(--hf);text-transform:uppercase}
+.modnav .mn-next{text-align:right;align-items:flex-end}
+.modnav .mn-prev small,.modnav .mn-next small{color:var(--red)}
+.sb-footer{padding:20px clamp(16px,4cqi,48px);font:500 10px var(--mf);letter-spacing:.16em;color:var(--mut);text-transform:uppercase;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@container (max-width:760px){.modnav{grid-template-columns:1fr 1fr}.modnav .mn-prev{order:1}.modnav .mn-next{order:2}.modnav .mn-explore{order:3}.modnav .mn-home{order:4;text-align:right;align-items:flex-end}}

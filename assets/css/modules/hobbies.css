@@ -1,0 +1,123 @@
+/* SHADOWBORN — HOBBIES (module 09)
+   Module-specific styles only. Every selector is scoped under .m09; colours and fonts come from tokens.css.
+   (Header, navigation, theme and preview styles live in the shared stylesheets.) */
+.m09{--pad:3rem;--ln:#ffffff26;background:var(--bg);color:var(--fg);font:400 1rem/1.65 var(--bf);min-height:100vh}
+:root[data-theme=light] .m09{--ln:#20272b29}
+.m09 .jump{position:sticky;top:calc(var(--hh) + env(safe-area-inset-top,0px));z-index:25;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+@keyframes pl{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.m09 *,.m09 *::before{transition:none!important;animation:none!important}}
+.m09 *,.m09 *::before,.m09 *::after{box-sizing:border-box}
+.m09 a{color:inherit;text-decoration:none}
+.m09 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.m09 h1,.m09 h2,.m09 h3,.m09 p,.m09 figure,.m09 dl,.m09 dd,.m09 ol{margin:0;padding:0}
+.m09 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.m09 .frame{container:sb/inline-size;max-width:1440px;margin:0 auto;background:var(--bg);min-height:100vh}
+.m09 .jump{display:flex;gap:1.4rem;padding:0 var(--pad);border-top:1px solid var(--ln);font:500 .68rem var(--mf);letter-spacing:.1em;overflow-x:auto}
+.m09 .jump span{margin-right:auto;color:var(--mut);padding:.55rem 0;white-space:nowrap}
+.m09 .jump a{padding:.55rem 0 .5rem;border-bottom:2px solid transparent;color:var(--mut)}
+.m09 .jump [aria-current=true]{border-color:var(--red);color:var(--fg)}
+.m09 .sec{padding:clamp(3rem,9cqi,6.5rem) var(--pad);border-top:1px solid var(--ln);scroll-margin-top:6.5rem}
+.m09 .hero{border-top:0;padding-top:clamp(2.5rem,7cqi,5.5rem)}
+.m09 .in{max-width:1200px;margin:0 auto}
+.m09 .eb{font:500 .72rem var(--mf);letter-spacing:.14em;color:var(--olive);margin:0 0 .9rem;text-transform:uppercase}
+.m09 h1,.m09 h2{font-family:var(--hf);text-transform:uppercase;letter-spacing:-.025em;line-height:1.02;font-weight:700}
+.m09 h1{font-size:clamp(2.1rem,9.5cqi,7.2rem)}
+.m09 h1::before{content:"";display:block;width:4rem;height:4px;background:var(--red);margin-bottom:1.4rem}
+.m09 h2{font-size:clamp(1.8rem,6cqi,3.7rem)}
+.m09 .lead{max-width:62ch;color:var(--mut);font-size:1.1rem;margin-top:1.5rem}
+.m09 .split{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:3rem}
+.m09 .hp{position:relative;overflow:hidden;min-height:clamp(13rem,28cqi,21rem);padding:1.5rem;display:flex;flex-direction:column;justify-content:flex-end;gap:.3rem;border:1px solid var(--ln);background:var(--surf);transition:border-color .2s}
+.m09 .hp:hover{border-color:var(--olive)}
+.m09 .hp::before{content:"";position:absolute;inset:auto 0 0;height:65%;background:linear-gradient(transparent,var(--surf))}
+.m09 .hp>*{position:relative}
+.m09 .hp strong{font:700 clamp(1.6rem,5cqi,3rem)/1 var(--hf);letter-spacing:-.02em}
+.m09 .hp em{font:normal 500 .75rem var(--mf);letter-spacing:.08em;color:var(--mut)}
+.m09 .hp-f1{background-image:repeating-linear-gradient(100deg,transparent 0 26px,color-mix(in srgb,var(--red) 38%,transparent) 26px 27px)}
+.m09 .hp-pubg{--g:color-mix(in srgb,var(--olive) 32%,transparent);background-image:linear-gradient(var(--g) 1px,transparent 1px),linear-gradient(90deg,var(--g) 1px,transparent 1px);background-size:40px 40px}
+.m09 .hp-pubg::after{content:"";position:absolute;top:1.5rem;right:1.5rem;width:4.5rem;height:4.5rem;border:1px solid var(--olive);border-radius:50%}
+.m09 .intro{display:grid;grid-template-columns:5fr 6fr;gap:3rem;align-items:start}
+.m09 .prose{display:grid;gap:1rem;color:var(--mut);max-width:64ch}
+.m09 .prose p:first-child{color:var(--fg);font-size:1.15rem}
+.m09 .fav{display:grid;grid-template-columns:repeat(12,1fr);gap:1.25rem;margin:3.5rem 0 5rem}
+.m09 .card{grid-column:span var(--s);background:var(--surf);border:1px solid var(--ln);display:flex;flex-direction:column;transition:border-color .2s}
+.m09 .card:hover{border-color:var(--olive)}
+.m09 .card.wide{display:grid;grid-template-columns:7fr 5fr}
+.m09 .body{padding:1.3rem 1.4rem 1.6rem;display:flex;flex-direction:column;gap:.6rem;justify-content:center}
+.m09 .body .eb{margin:0}
+.m09 .card h3{font:700 clamp(1.2rem,2.6cqi,1.75rem)/1.15 var(--hf);letter-spacing:-.01em}
+.m09 .d{color:var(--mut);font-size:.95rem;max-width:58ch}
+.m09 .tg{font:500 .7rem var(--mf);letter-spacing:.1em;color:var(--olive)}
+.m09 .fig{position:relative;overflow:hidden;background:var(--steel);width:100%}
+.m09 .zoom{display:block;width:100%;height:100%;padding:0;cursor:zoom-in}
+.m09 .fig img{display:block;width:100%;height:100%;transition:transform .4s}
+.m09 .card:hover .fig img,.m09 .pan:hover .fig img{transform:scale(1.025)}
+.m09 .ph{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:.35rem;padding:1rem 1rem 3rem;text-align:center;font:.72rem/1.4 var(--mf);color:var(--mut);background:repeating-linear-gradient(135deg,transparent 0 14px,var(--ln) 14px 15px)}
+.m09 .ph b{color:var(--red);letter-spacing:.14em}
+.m09 .ph code{color:var(--fg);overflow-wrap:anywhere}
+.m09 .st,.m09 .fig figcaption,.m09 .up{position:absolute;font:500 .62rem var(--mf);letter-spacing:.08em;background:#0b0f12d9;color:#E9ECE8;padding:.25rem .5rem}
+.m09 .st{top:.6rem;left:.6rem}
+.m09 .fig figcaption{left:0;right:0;bottom:0;padding:.45rem .7rem}
+.m09 .up{top:.6rem;right:.6rem;cursor:pointer}
+.m09 .up:hover,.m09 .up:focus-within{background:var(--red)}
+.m09 .sub{margin-bottom:2rem;max-width:20ch}
+.m09 .pan{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;padding:1.75rem 0;border-top:1px solid var(--ln)}
+.m09 .pan:nth-child(even) .fig{order:2}
+.m09 .pan h3{font:700 clamp(1.3rem,3.2cqi,2rem)/1.1 var(--hf);margin-bottom:.8rem}
+.m09 .pan p{color:var(--mut);max-width:52ch}
+.m09 .dash{display:grid;grid-template-columns:repeat(12,1fr);gap:1.25rem;padding:1.25rem;margin-top:3rem;border:1px solid var(--ln);--g:color-mix(in srgb,var(--olive) 15%,transparent);background:var(--surf) linear-gradient(var(--g) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,var(--g) 1px,transparent 1px) 0 0/44px 44px}
+.m09 .pn{grid-column:span var(--s,12);background:var(--bg);border:1px solid var(--ln);padding:1.5rem;min-width:0}
+.m09 .pn h3{font:500 .72rem var(--mf);letter-spacing:.14em;text-transform:uppercase;color:var(--olive);margin-bottom:1.1rem}
+.m09 .note{font:.68rem var(--mf);color:var(--mut);margin-top:.6rem}
+.m09 .car{display:grid;grid-template-columns:5fr 7fr;gap:1.5rem}
+.m09 .tier{border:1px solid var(--olive);padding:1.5rem;background:linear-gradient(135deg,color-mix(in srgb,var(--olive) 22%,transparent),transparent 70%);display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem}
+.m09 .tier small{font:500 .66rem var(--mf);letter-spacing:.14em;color:var(--mut)}
+.m09 .tier strong{display:block;font:700 clamp(2rem,6cqi,3.8rem)/1 var(--hf);letter-spacing:-.02em;text-transform:uppercase}
+.m09 .hxs{display:flex;gap:.45rem;align-items:center}
+.m09 .hx{width:1.6rem;height:1.8rem;background:var(--olive);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.m09 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.m09 .stats div{display:flex;flex-direction:column-reverse;gap:.3rem;border:1px solid var(--ln);background:var(--surf);padding:1rem}
+.m09 .stats dd{font:700 clamp(1.7rem,4.2cqi,2.8rem)/1 var(--hf)}
+.m09 .stats dt{font:500 .64rem var(--mf);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.m09 .kv div{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--ln)}
+.m09 .kv dt{font:.72rem var(--mf);color:var(--mut);letter-spacing:.06em}
+.m09 .kv dd{font-weight:500;text-align:right;overflow-wrap:anywhere}
+.m09 .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 1.1rem}
+.m09 .chip{font:500 .7rem var(--mf);padding:.25rem .7rem;border:1px solid var(--ln);border-radius:99px}
+.m09 .lab{font:500 .64rem var(--mf);letter-spacing:.12em;color:var(--mut);margin-top:1.2rem;text-transform:uppercase}
+.m09 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.m09 .add{display:grid;place-items:center;aspect-ratio:16/9;border:1px dashed var(--olive);font:500 .72rem var(--mf);color:var(--mut);text-align:center;padding:1rem;cursor:pointer;position:relative}
+.m09 .add:hover,.m09 .add:focus-within{border-color:var(--red);color:var(--fg)}
+.m09 .how{margin-top:2rem;border:1px solid var(--ln);padding:1rem 1.3rem;color:var(--mut);font-size:.92rem}
+.m09 .how summary{cursor:pointer;font:500 .74rem var(--mf);letter-spacing:.1em;color:var(--fg)}
+.m09 .how ol{padding-left:1.2rem;display:grid;gap:.5rem;margin-top:1rem}
+.m09 .how code{font:.8rem var(--mf);color:var(--fg)}
+.m09 .close h2{max-width:16ch;font-size:clamp(2rem,7.5cqi,5rem)}
+.m09 .close .lead{max-width:56ch}
+.m09 .close .tg{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--ln);display:inline-block}
+.m09 .lb{width:min(96cqi,1100px);max-height:94vh;padding:1rem;border:1px solid var(--ln);background:var(--surf);color:var(--fg)}
+.m09 .lb[open]{display:grid;grid-template-columns:auto 1fr auto;gap:.75rem;align-items:center}
+.m09 .lb::backdrop{background:#000000d9}
+.m09 .lb figure{min-width:0;display:grid;gap:.6rem}
+.m09 .lb img{max-width:100%;max-height:78vh;margin:auto;display:block}
+.m09 .lb figcaption{font:.72rem var(--mf);color:var(--mut);text-align:center}
+.m09 .lb button{font-size:1.6rem;width:2.6rem;height:2.6rem;border:1px solid var(--ln)}
+.m09 .lb button:hover{border-color:var(--red)}
+.m09 .lb [data-a=close]{grid-column:3;grid-row:1;font-size:1rem;justify-self:end}
+.m09 .lb [data-a=prev]{grid-row:2}
+.m09 .lb figure{grid-row:2}
+.m09 .lb [data-a=next]{grid-row:2}
+@container sb (max-width:760px){.m09 .jump,.m09 .sec{--pad:1.1rem}
+.m09 .split,.m09 .intro,.m09 .pan,.m09 .car,.m09 .card.wide{grid-template-columns:1fr}
+.m09 .intro{gap:1.5rem}
+.m09 .pan{gap:1.25rem}
+.m09 .pan:nth-child(even) .fig{order:0}
+.m09 .card.wide{display:flex}
+.m09 .card{grid-column:1/-1}
+.m09 .stats,.m09 .shots{grid-template-columns:1fr 1fr}
+.m09 .dash{padding:.6rem}
+.m09 .pn{grid-column:1/-1;padding:1.1rem}
+.m09 .sub{max-width:none}}
+@container sb (max-width:420px){.m09 .stats,.m09 .shots{grid-template-columns:1fr}}
+
+/* owner-only controls (local preview, add screenshot, asset status, notes) are hidden from visitors; see docs/ADMIN_NOTES.md */
+html:not(.sb-admin) .m09 .fig .up,html:not(.sb-admin) .m09 .fig .st,html:not(.sb-admin) .m09 .add,html:not(.sb-admin) .m09 #shotsbox .note{display:none}

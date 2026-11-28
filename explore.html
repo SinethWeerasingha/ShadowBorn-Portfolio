@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Explore — SHADOWBORN command route</title>
+<meta name="description" content="Interactive Silverstone circuit with the nine SHADOWBORN modules.">
+<script src="assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/global.css">
+<link rel="stylesheet" href="assets/css/navigation.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/explore.css">
+</head>
+<body data-nav="explore">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="app">
+<header id="hd">
+  <a class="logo" href="index.html" aria-label="SHADOWBORN, return to landing page"><b>SHADOWBORN</b><small>PERSONAL ENGINEERING SYSTEM</small></a>
+  <nav class="nav" aria-label="Primary"><a href="index.html" data-nav="home"><i>01 /</i>HOME</a><a href="explore.html" data-nav="explore"><i>02 /</i>EXPLORE</a><a href="modules/module-08-contact.html" data-nav="contact"><i>03 /</i>CONTACT</a></nav>
+  <div class="ctl">
+    <div class="seg2" role="group" aria-label="Preview mode" id="sb-preview">
+      <button type="button" data-pv="d" aria-pressed="true" aria-label="Desktop preview">▭<em>DESKTOP</em></button>
+      <button type="button" data-pv="m" aria-pressed="false" aria-label="Mobile preview">▯<em>MOBILE</em></button>
+    </div>
+    <div class="seg2" role="group" aria-label="Theme" id="sb-theme">
+      <button type="button" data-th="dark" aria-pressed="true" aria-label="Dark theme">☾<em>DARK</em></button>
+      <button type="button" data-th="light" aria-pressed="false" aria-label="Light theme">☀<em>LIGHT</em></button>
+    </div>
+    <span class="stat" title="SHADOWBORN ONLINE"><i class="dot"></i><em>SHADOWBORN ONLINE</em></span>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Open navigation menu"><span></span></button>
+  </div>
+  <div class="mnav" id="mnav" hidden>
+    <a href="index.html" data-nav="home"><i>01 /</i>HOME</a><a href="explore.html" data-nav="explore"><i>02 /</i>EXPLORE</a><a href="modules/module-08-contact.html" data-nav="contact"><i>03 /</i>CONTACT</a>
+    <span class="stat"><i class="dot"></i><em>SHADOWBORN ONLINE</em></span>
+  </div>
+</header>
+<main id="main">
+  <section class="view" id="menu" aria-label="Command route menu">
+    <div class="bggrid"></div>
+    <div class="mhead">
+      <div><span class="mono" style="font-size:11px;letter-spacing:.2em;color:var(--red)">SHADOWBORN // COMMAND ROUTE</span>
+        <h1>SELECT YOUR DESTINATION.</h1>
+        <p>Explore the different dimensions of my engineering, creativity and personal interests.</p></div>
+      <div class="meta">SYSTEM STATUS: <b>ONLINE</b><br>AVAILABLE MODULES: <b>09</b><br>CIRCUIT: <b>SILVERSTONE GP</b><br>NAVIGATION MODE: <b>TRACK SELECT</b></div>
+    </div>
+    <div class="mgrid">
+      <div class="trkwrap"><svg id="trk" viewBox="30 -50 960 600" role="group" aria-label="Interactive Silverstone Grand Prix circuit with nine portfolio checkpoints"></svg></div>
+      <aside id="panel" aria-live="polite"></aside>
+    </div>
+    <div class="minibox"><svg id="mini" viewBox="70 -12 810 502" aria-hidden="true"></svg><p>SILVERSTONE GP · 5.891 KM · 18 CORNERS</p></div>
+    <ol id="mlist" aria-label="Modules"></ol>
+  </section>
+</main>
+</div>
+<div class="sb-toast" id="ready" role="status"></div>
+
+<script defer src="assets/js/config.js"></script>
+<script defer src="assets/js/navigation.js"></script>
+<script defer src="assets/js/preview.js"></script>
+<script defer src="assets/js/explore.js"></script>
+</body>
+</html>

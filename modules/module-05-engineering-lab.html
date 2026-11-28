@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Engineering Lab — Module 05 · SHADOWBORN</title>
+<meta name="description" content="Module 05: software and AI engineering projects synced live from GitHub.">
+<script src="../assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/global.css">
+<link rel="stylesheet" href="../assets/css/navigation.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/modules/engineering.css">
+</head>
+<body data-nav="explore" data-module="5">
+<a class="skip-link" href="#content">Skip to content</a>
+<div id="app">
+<header id="hd">
+  <a class="logo" href="../index.html" aria-label="SHADOWBORN, return to landing page"><b>SHADOWBORN</b><small>PERSONAL ENGINEERING SYSTEM</small></a>
+  <nav class="nav" aria-label="Primary"><a href="../index.html" data-nav="home"><i>01 /</i>HOME</a><a href="../explore.html" data-nav="explore"><i>02 /</i>EXPLORE</a><a href="../modules/module-08-contact.html" data-nav="contact"><i>03 /</i>CONTACT</a></nav>
+  <div class="ctl">
+    <div class="seg2" role="group" aria-label="Preview mode" id="sb-preview">
+      <button type="button" data-pv="d" aria-pressed="true" aria-label="Desktop preview">▭<em>DESKTOP</em></button>
+      <button type="button" data-pv="m" aria-pressed="false" aria-label="Mobile preview">▯<em>MOBILE</em></button>
+    </div>
+    <div class="seg2" role="group" aria-label="Theme" id="sb-theme">
+      <button type="button" data-th="dark" aria-pressed="true" aria-label="Dark theme">☾<em>DARK</em></button>
+      <button type="button" data-th="light" aria-pressed="false" aria-label="Light theme">☀<em>LIGHT</em></button>
+    </div>
+    <span class="stat" title="SHADOWBORN ONLINE"><i class="dot"></i><em>SHADOWBORN ONLINE</em></span>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Open navigation menu"><span></span></button>
+  </div>
+  <div class="mnav" id="mnav" hidden>
+    <a href="../index.html" data-nav="home"><i>01 /</i>HOME</a><a href="../explore.html" data-nav="explore"><i>02 /</i>EXPLORE</a><a href="../modules/module-08-contact.html" data-nav="contact"><i>03 /</i>CONTACT</a>
+    <span class="stat"><i class="dot"></i><em>SHADOWBORN ONLINE</em></span>
+  </div>
+</header>
+<div class="sb-top">
+  <nav class="sb-crumb" aria-label="Breadcrumb"><ol><li>SHADOWBORN</li><li>COMMAND ROUTE</li><li aria-current="page">MODULE 05 / ENGINEERING LAB</li></ol></nav>
+  <div class="sb-row"><a class="sb-lnk" href="../explore.html#module-05">[ ← BACK TO SILVERSTONE CIRCUIT ]</a><a class="sb-lnk" href="module-06-photography.html" rel="next">[ NEXT MODULE: 06 / PHOTOGRAPHY → ]</a></div>
+</div>
+<div class="module m05" id="content">
+<div class="frame">
+<div class="mock" id="mock" role="alert" hidden>MOCK DATA MODE: the projects below are NOT from GitHub. Remove ?mock=1 from the URL to use live data.</div>
+<main>
+<section class="hero">
+ <svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g style="fill:none;stroke:var(--olive);stroke-width:1.2"><path class="tr" d="M0 380H260L320 320H640L700 380H1200"/><path class="tr" style="animation-delay:-6s" d="M0 120H180L240 180H520L580 120H1200"/><path class="tr" d="M900 0V140L960 200V500"/></g><g style="fill:var(--red)"><circle cx="320" cy="320" r="4"/><circle cx="700" cy="380" r="4"/><circle cx="240" cy="180" r="4"/></g></svg>
+ <p class="lb">MODULE 05 / ENGINEERING LAB</p>
+ <p class="lb">SOFTWARE DEVELOPMENT / ARTIFICIAL INTELLIGENCE</p>
+ <h1><span>BUILDING SYSTEMS.</span><span>EXPLORING INTELLIGENCE.</span></h1>
+ <p class="lead">From software engineering fundamentals to artificial intelligence experiments, this is where ideas become code, systems take shape, and curiosity becomes something tangible.</p>
+ <p class="who2">Undergraduate Computer Science student specializing in Software Engineering.</p>
+ <ul class="ind"><li>SOFTWARE ENGINEERING</li><li>AI / MACHINE LEARNING</li><li>DEVELOPMENT</li><li>EXPERIMENTATION</li></ul>
+</section>
+
+<section id="status" aria-labelledby="h-st">
+ <h2 id="h-st">LIVE GITHUB STATUS</h2>
+ <div class="panel">
+  <a class="who" id="who" target="_blank" rel="noopener noreferrer"><img id="av" alt="" width="56" height="56" hidden><span id="un"></span></a>
+  <dl class="stats">
+   <div><dt>PUBLIC REPOS</dt><dd id="s-pub">—</dd></div><div><dt>ELIGIBLE</dt><dd id="s-el">—</dd></div>
+   <div><dt>FOLLOWERS</dt><dd id="s-fo">—</dd></div><div><dt>FOLLOWING</dt><dd id="s-fg">—</dd></div>
+   <div><dt>LAST SYNC</dt><dd class="sm" id="s-sync">Not yet</dd></div>
+  </dl>
+  <div class="act"><span class="pill" id="pill" data-s="sync"><i></i><b id="pl">SYNCHRONIZING</b></span><button class="btn" id="rf">REFRESH REPOSITORIES</button></div>
+ </div>
+ <p id="msg" role="status" aria-live="polite"></p>
+</section>
+
+<section id="featured" aria-labelledby="h-ft">
+ <h2 id="h-ft">FEATURED PROJECTS</h2>
+ <p class="sub" id="fnote"></p>
+ <div class="grid f" id="fgrid"></div>
+</section>
+
+<section id="all" aria-labelledby="h-all">
+ <h2 id="h-all">SOFTWARE / AI ENGINEERING PROJECTS</h2>
+ <p class="sub">An evolving collection of software experiments, engineering projects, and explorations in artificial intelligence. Every repository represents another step in understanding how technology works and what can be built with it.</p>
+ <div class="tb"><input id="q" type="search" placeholder="Search name, description, language, topic" aria-label="Search projects">
+  <select id="so" aria-label="Sort projects"><option value="updated">Recently Updated</option><option value="created">Recently Created</option><option value="stars">Most Stars</option><option value="forks">Most Forks</option><option value="alpha">Alphabetical</option></select></div>
+ <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+ <p class="lb" id="count"></p>
+ <div class="grid" id="grid"></div>
+ <button class="btn" id="more" hidden>LOAD MORE</button>
+</section>
+
+<section id="lang" aria-labelledby="h-lg">
+ <h2 id="h-lg">TECHNOLOGY LANDSCAPE</h2>
+ <p class="sub">Primary language of each eligible repository, calculated live from GitHub data.</p>
+ <div id="langs"></div>
+</section>
+
+<section class="cta" aria-labelledby="h-cta">
+ <h2 id="h-cta">MORE CODE. MORE EXPERIMENTS. ALWAYS BUILDING.</h2>
+ <p class="sub">Explore the repositories, follow the development process, and see what is being built next.</p>
+ <a class="btn" href="https://github.com/SinethWeerasingha" target="_blank" rel="noopener noreferrer">EXPLORE MY GITHUB</a>
+ <p class="lb">ENGINEERING IS AN ONGOING PROCESS.</p>
+</section>
+</main>
+</div>
+</div>
+<nav class="modnav" aria-label="Module navigation" data-modnav><a class="mn-prev" href="module-04-work.html" rel="prev"><small>← Previous module</small><b>04 / WORK</b></a><a class="mn-explore" href="../explore.html#module-05"><small>Explore</small><b>Silverstone circuit</b></a><a class="mn-home" href="../index.html"><small>Home</small><b>Landing page</b></a><a class="mn-next" href="module-06-photography.html" rel="next"><small>Next module →</small><b>06 / PHOTOGRAPHY</b></a></nav>
+<footer class="sb-footer"><span>SHADOWBORN / MODULE 05 / ENGINEERING LAB</span><span>THINK BEYOND. BUILD WHAT’S NEXT.</span></footer>
+</div>
+
+<script defer src="../assets/js/config.js"></script>
+<script defer src="../assets/js/navigation.js"></script>
+<script defer src="../assets/js/preview.js"></script>
+<script defer src="../assets/js/modules/engineering.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SHADOWBORN — M. Sineth Chanthula Weerasingha</title>
+<meta name="description" content="SHADOWBORN — personal engineering portfolio of M. Sineth Chanthula Weerasingha.">
+<script src="assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/global.css">
+<link rel="stylesheet" href="assets/css/navigation.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/landing.css">
+</head>
+<body data-nav="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="app">
+<header id="hd">
+  <a class="logo" href="index.html" aria-label="SHADOWBORN, return to landing page"><b>SHADOWBORN</b><small>PERSONAL ENGINEERING SYSTEM</small></a>
+  <nav class="nav" aria-label="Primary"><a href="index.html" data-nav="home"><i>01 /</i>HOME</a><a href="explore.html" data-nav="explore"><i>02 /</i>EXPLORE</a><a href="modules/module-08-contact.html" data-nav="contact"><i>03 /</i>CONTACT</a></nav>
+  <div class="ctl">
+    <div class="seg2" role="group" aria-label="Preview mode" id="sb-preview">
+      <button type="button" data-pv="d" aria-pressed="true" aria-label="Desktop preview">▭<em>DESKTOP</em></button>
+      <button type="button" data-pv="m" aria-pressed="false" aria-label="Mobile preview">▯<em>MOBILE</em></button>
+    </div>
+    <div class="seg2" role="group" aria-label="Theme" id="sb-theme">
+      <button type="button" data-th="dark" aria-pressed="true" aria-label="Dark theme">☾<em>DARK</em></button>
+      <button type="button" data-th="light" aria-pressed="false" aria-label="Light theme">☀<em>LIGHT</em></button>
+    </div>
+    <span class="stat" title="SHADOWBORN ONLINE"><i class="dot"></i><em>SHADOWBORN ONLINE</em></span>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Open navigation menu"><span></span></button>
+  </div>
+  <div class="mnav" id="mnav" hidden>
+    <a href="index.html" data-nav="home"><i>01 /</i>HOME</a><a href="explore.html" data-nav="explore"><i>02 /</i>EXPLORE</a><a href="modules/module-08-contact.html" data-nav="contact"><i>03 /</i>CONTACT</a>
+    <span class="stat"><i class="dot"></i><em>SHADOWBORN ONLINE</em></span>
+  </div>
+</header>
+<main id="main">
+  <section class="view" id="landing" aria-label="Landing">
+    <div class="bggrid"></div>
+    <div class="radar" aria-hidden="true"><svg viewBox="0 0 400 400">
+      <circle class="rc" cx="200" cy="200" r="195"/><circle class="rc" cx="200" cy="200" r="146"/><circle class="rc" cx="200" cy="200" r="97"/><circle class="rc" cx="200" cy="200" r="48"/>
+      <line class="rl" x1="5" y1="200" x2="395" y2="200"/><line class="rl" x1="200" y1="5" x2="200" y2="395"/>
+      <g class="sweep"><path d="M200 200 L200 5 A195 195 0 0 1 338 62 Z" fill="var(--red)" opacity=".16"/><line x1="200" y1="200" x2="200" y2="5" stroke="var(--red)" stroke-width="1.5"/></g>
+      <circle class="blip" cx="268" cy="120" r="3"/><circle class="blip" cx="130" cy="260" r="3" style="animation-delay:-.8s"/><circle class="blip" cx="300" cy="250" r="3" style="animation-delay:-1.6s"/>
+      <text class="rt" x="206" y="14">N 000°</text><text class="rt" x="352" y="196">E 090°</text><text class="rt" x="206" y="108">RDR-01 / SCAN</text>
+    </svg></div>
+    <canvas id="nn" aria-hidden="true"></canvas>
+    <svg class="lcirc" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="base" d="M90 470C60 330 160 250 300 270S470 380 600 300S760 130 880 200S960 400 840 470S560 560 400 520S120 600 90 470Z"/>
+      <path class="base2" d="M90 470C60 330 160 250 300 270S470 380 600 300S760 130 880 200S960 400 840 470S560 560 400 520S120 600 90 470Z"/>
+      <path class="tr" pathLength="1" d="M90 470C60 330 160 250 300 270S470 380 600 300S760 130 880 200S960 400 840 470S560 560 400 520S120 600 90 470Z"/>
+      <circle class="mk" cx="300" cy="270" r="4"/><circle class="mk" cx="600" cy="300" r="4"/><circle class="mk" cx="880" cy="200" r="4"/><circle class="mk" cx="840" cy="470" r="4"/><circle class="mk" cx="400" cy="520" r="4"/>
+      <text x="270" y="250">S1</text><text x="590" y="282">S2</text><text x="905" y="200">S3</text>
+      <circle class="tdot" r="4.5"><animateMotion dur="9s" repeatCount="indefinite" path="M90 470C60 330 160 250 300 270S470 380 600 300S760 130 880 200S960 400 840 470S560 560 400 520S120 600 90 470Z"/></circle>
+    </svg>
+    <span class="corner d mono rise" style="--d:1.6s"><i class="dot"></i>CORE: STANDBY</span>
+    <span class="corner c mono rise" style="--d:1.7s">NEURAL NET: ACTIVE</span>
+    <span class="corner a mono rise" style="--d:1.8s">CIRCUIT: SECTORS 1–3</span>
+    <span class="corner b mono rise" style="--d:1.9s">RADAR: SCANNING</span>
+    <div class="hero">
+      <p class="eyebrow rise" style="--d:.2s">PERSONAL PORTFOLIO / EST. 2026</p>
+      <h1 class="name rise" style="--d:.35s">M. SINETH CHANTHULA<br>WEERASINGHA</h1>
+      <p class="role rise" style="--d:.55s">UNDERGRADUATE SOFTWARE ENGINEER</p>
+      <p class="spec rise" style="--d:.65s">PHOTOGRAPHY / GAME DEVELOPMENT / ARTIFICIAL INTELLIGENCE</p>
+      <h2 class="head"><span class="rise" style="--d:.85s">THINK BEYOND.</span><span class="rise" style="--d:1.05s">BUILD WHAT’S NEXT.</span></h2>
+      <p class="desc rise" style="--d:1.25s">Exploring software engineering, artificial intelligence and creative technologies through building, experimentation and visual storytelling.</p>
+      <div class="rise" style="--d:1.5s"><button type="button" class="cta" id="cta">[ CLICK TO MENU <i>→</i> ]</button><span class="ctalab">INITIALIZE PERSONAL SYSTEM</span> <a class="ctalab" href="explore.html" style="display:inline-block;text-decoration:underline">or skip to the circuit</a></div>
+    </div>
+  </section>
+  <div id="dim"></div>
+  <div id="boot" aria-live="polite" aria-hidden="true">
+    <div class="scan"></div>
+    <div id="bt"></div>
+    <ul class="diag"><li>CORE SYSTEM: <b>STARTING</b></li><li>NETWORK: <b>CONNECTING</b></li><li>MODULE DATABASE: <b>LOADING</b></li></ul>
+    <div class="bar"><i></i></div>
+  </div>
+</main>
+</div>
+
+<script defer src="assets/js/config.js"></script>
+<script defer src="assets/js/navigation.js"></script>
+<script defer src="assets/js/preview.js"></script>
+<script defer src="assets/js/landing.js"></script>
+</body>
+</html>

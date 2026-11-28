@@ -1,0 +1,30 @@
+/* =====================================================================
+   SHADOWBORN — global base: reset, body, page shell, desktop/mobile preview
+   ===================================================================== */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--hh) + env(safe-area-inset-top,0px))}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--bf);overflow-x:hidden;transition:background .3s,color .3s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--surf)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+img{max-width:100%}
+
+/* page shell: #app is the size container, so container queries behave identically in the
+   Desktop/Mobile preview switch and on real devices */
+#app{container-type:inline-size;max-width:100%;margin:0 auto;min-height:100vh;position:relative;background:var(--bg)}
+body.pv-m{background:var(--steel)}
+body.pv-m #app{width:390px;max-width:100%;border-inline:1px solid var(--line)}
+
+/* every module page puts its content in .module (the module stylesheet scopes itself to .mNN) */
+.module{overflow-x:clip;position:relative;isolation:isolate;min-height:calc(100svh - var(--hh));background:var(--bg);color:var(--fg)}
+
+/* accessibility helpers */
+.skip-link{position:absolute;left:-999px;top:8px;z-index:100;background:var(--red);color:#fff;padding:8px 14px;font:12px var(--mf)}
+.skip-link:focus{left:8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;animation-delay:0s!important;scroll-behavior:auto!important}
+}

@@ -1,0 +1,86 @@
+/* =====================================================================
+   SHADOWBORN — Explore page (explore.html): interactive Silverstone circuit,
+   checkpoint panel and the mobile module list
+   ===================================================================== */
+#main{position:relative;overflow:hidden}
+.view{min-height:calc(100svh - var(--hh));position:relative}
+#menu{padding:clamp(24px,4cqi,56px) clamp(16px,5cqi,64px) 56px}
+#menu>*{position:relative;z-index:2}
+#menu .bggrid{z-index:1}
+.mhead{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end;margin-bottom:24px}
+.mhead h1{font:700 clamp(26px,4.4cqi,56px)/1.05 var(--hf);margin:6px 0 10px}
+.mhead p{margin:0;color:var(--mut);max-width:52ch}
+.meta{font:400 11px/1.9 var(--mf);letter-spacing:.14em;color:var(--mut)}.meta b{color:var(--fg);font-weight:500}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;align-items:start}
+.trkwrap{border:1px solid var(--line);border-radius:6px;background:color-mix(in srgb,var(--surf) 70%,transparent);padding:8px}
+#trk{display:block;width:100%;height:auto;overflow:visible}
+
+/* --- Silverstone circuit (layers: shadow, pit, border, surface, sectors, route, labels) --- */
+.t-sh{fill:none;stroke:#000;stroke-width:34;opacity:.45;filter:blur(7px)}
+:root[data-theme=light] .t-sh{opacity:.16}
+.t-out{fill:none;stroke:var(--tbord);stroke-width:26;stroke-linejoin:round;stroke-linecap:round}
+.t-in{fill:none;stroke:var(--tsurf);stroke-width:21;stroke-linejoin:round;stroke-linecap:round}
+.pit-o{fill:none;stroke:var(--tbord);stroke-width:8;stroke-linecap:round;opacity:.8}.pit-i{fill:none;stroke:var(--tsurf);stroke-width:5;stroke-linecap:round}
+.sx{fill:none;stroke-width:3.2;opacity:.85;stroke-linecap:butt}.s1{stroke:var(--s1)}.s2{stroke:var(--s2)}.s3{stroke:var(--s3)}
+.sec{font:500 7.5px var(--mf);letter-spacing:.16em;text-anchor:middle;paint-order:stroke;stroke:var(--tsurf);stroke-width:2.4px;opacity:.95}.sec.s1{fill:var(--s1)}.sec.s2{fill:var(--s2)}.sec.s3{fill:var(--s3)}
+.seg{fill:none;stroke:var(--red);stroke-width:5.5;stroke-linecap:round;opacity:0;transition:opacity .25s}
+.seg.hv{opacity:.55}.seg.hi{opacity:1;filter:drop-shadow(0 0 5px var(--red));animation:glow 3.4s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 2px var(--red))}}
+.cq0{fill:var(--fg)}.cq1{fill:var(--bg)}.chv{fill:none;stroke:var(--mut);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.sn{fill:var(--mut);font:400 7px var(--mf);letter-spacing:.24em;text-anchor:middle;opacity:.55}.pl{fill:var(--mut);font:400 6.5px var(--mf);letter-spacing:.16em;opacity:.8}
+.cn circle{fill:var(--surf);stroke:var(--tbord);stroke-width:1}.cn text{fill:var(--mut);font:500 7.6px var(--mf);text-anchor:middle}
+.inf text{fill:var(--mut);font:400 9px var(--mf);letter-spacing:.1em}.inf .h{fill:var(--fg);font-weight:500}.inf rect{fill:var(--red)}.inf circle{fill:var(--olive);animation:sb-pulse 2s infinite}
+.ld{stroke:var(--tinact);stroke-width:1;stroke-dasharray:3 3;pointer-events:none;transition:stroke .2s}.ad{fill:var(--tinact);pointer-events:none;transition:fill .2s}
+.cp:hover .ld,.cp.hov .ld,.cp.sel .ld{stroke:var(--red)}.cp:hover .ad,.cp.hov .ad,.cp.sel .ad{fill:var(--red)}
+.tdot{fill:var(--red);filter:drop-shadow(0 0 6px var(--red))}
+.minibox{display:none;margin:0 0 18px;border:1px solid var(--line);border-radius:6px;background:color-mix(in srgb,var(--surf) 70%,transparent);padding:10px 10px 8px}
+#mini{display:block;width:100%;height:auto}.minibox p{margin:6px 0 0;font:400 10px var(--mf);letter-spacing:.14em;color:var(--mut);text-align:center}
+.md{fill:var(--tinact);stroke:var(--bg);stroke-width:3;transition:.2s}.md.sel{fill:var(--red);r:17px}
+
+/* --- checkpoints (SVG links) --- */
+.cp{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.cin{transform-box:fill-box;transform-origin:center;transition:transform .2s}
+.bd{fill:var(--surf);stroke:var(--mut);stroke-width:1.5;transition:.2s}
+.n{fill:var(--fg);font:500 11px var(--mf);text-anchor:middle}
+.lb{fill:var(--mut);font:500 9.5px var(--mf);text-anchor:middle;letter-spacing:.1em;transition:fill .2s}
+.halo{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:50 107;opacity:0;transform-box:fill-box;transform-origin:center}
+.cp:hover .cin,.cp.hov .cin{transform:scale(1.14)}
+.cp:hover .bd,.cp.hov .bd{stroke:var(--red)}
+.cp.sel .bd{fill:var(--red);stroke:var(--red)}.cp.sel .n{fill:#fff}.cp.sel .lb{fill:var(--red)}
+.cp:hover .halo,.cp.hov .halo,.cp.sel .halo{opacity:1;animation:sb-spin 2s linear infinite}
+.cp:focus-visible .bd{stroke:var(--fg);stroke-width:3}
+
+/* --- desktop preview panel --- */
+#panel{border:1px solid var(--line);border-left:3px solid var(--red);border-radius:4px;background:var(--surf);padding:22px;position:sticky;top:calc(var(--hh) + 16px + env(safe-area-inset-top,0px))}
+#panel h2{font:700 22px/1.15 var(--hf);margin:6px 0 12px}
+#panel p{margin:0 0 12px;color:var(--mut);font-size:14px}
+#panel .mono{font:500 11px var(--mf);letter-spacing:.14em}
+#panel .k{color:var(--red)}
+.st b{color:var(--olive);font-weight:500}
+.open-link{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;padding:0 16px;border:1px solid var(--red);border-radius:3px;font:500 11px var(--mf);letter-spacing:.14em;color:var(--fg);text-decoration:none;transition:background .2s}
+.open-link:hover{background:color-mix(in srgb,var(--red) 18%,transparent)}
+
+/* --- mobile module list (alternative to the circuit) --- */
+#mlist{display:none;list-style:none;margin:0;padding:0;position:relative}
+#mlist::before{content:"";position:absolute;left:21px;top:22px;bottom:22px;width:2px;background:var(--line)}
+.mi{position:relative}
+.mi::before{content:"";position:absolute;left:21px;top:0;height:100%;width:2px;background:var(--red);transform:scaleY(0);transform-origin:top;transition:transform .5s}
+.mi.sel::before{transform:scaleY(1)}
+.mcp{position:relative;z-index:1;width:100%;min-height:56px;display:flex;align-items:center;gap:16px;text-align:left;padding:6px 0;color:var(--fg);text-decoration:none}
+.mcp b{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--surf);border:1.5px solid var(--mut);font:500 12px var(--mf);transition:.2s}
+.mi.sel .mcp b,.mcp:focus-visible b,.mcp:hover b{background:var(--red);border-color:var(--red);color:#fff}
+.mcp strong{display:block;font:500 14px/1.25 var(--hf)}.mcp small{font:400 10px var(--mf);letter-spacing:.14em;color:var(--mut)}
+.loc{display:block;margin-top:3px;opacity:.7}
+.mpanel{display:none;margin:4px 0 14px 60px;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:4px;background:var(--surf);padding:16px}
+.mi.sel .mpanel{display:block;animation:sb-rise .35s both}
+.mpanel p{margin:0 0 10px;color:var(--mut);font-size:13px}
+.mpanel .mono{font:500 10px var(--mf);letter-spacing:.14em}.mpanel .k{color:var(--red)}
+
+.reveal .mi{animation:sb-fade .35s both;animation-delay:calc(var(--i)*40ms)}
+.reveal .cp{animation:sb-fade .45s both;animation-delay:calc(1.3s + var(--i)*90ms)}
+.reveal .t-out,.reveal .t-in{stroke-dasharray:1;animation:sb-draw 1.6s ease-out both}
+.reveal .sx,.reveal .sec{animation:sb-fade .6s 1s both}
+.reveal .cn,.reveal .inf{animation:sb-fade .5s 1.2s both}
+
+@container (max-width:1000px){.mgrid{grid-template-columns:1fr}#panel{position:static}.cn:not(.k),.sn,.pl{display:none}.cn.k text{font-size:9.5px}}
+@container (max-width:760px){.trkwrap,#panel{display:none}#mlist{display:block}.mhead{margin-bottom:16px}.meta{display:none}.minibox{display:block}}

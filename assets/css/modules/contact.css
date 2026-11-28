@@ -1,0 +1,96 @@
+/* SHADOWBORN — CONTACT (module 08)
+   Module-specific styles only. Every selector is scoped under .m08; colours and fonts come from tokens.css.
+   (Header, navigation, theme and preview styles live in the shared stylesheets.) */
+.m08{--stage:#050709;--glow:rgba(227,66,52,.16);font:16px/1.65 var(--bf);color:var(--fg)}
+:root[data-theme=light] .m08{--stage:#D5D9D3;--glow:rgba(207,56,43,.12)}
+.m08 *{box-sizing:border-box;margin:0}
+.m08 .frame{container-type:inline-size;background:var(--bg);margin:0 auto;max-width:100%;min-height:100vh;overflow-x:clip;transition:max-width .3s}
+.m08 .skip{position:absolute;left:-999px;top:8px;background:var(--red);color:#fff;padding:8px 14px;z-index:40;font:12px var(--mf)}
+.m08 .skip:focus{left:8px}
+.m08 .mo{font:500 12px/1.4 var(--mf);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+@keyframes pl{70%{box-shadow:0 0 0 7px transparent}}
+.m08 .w{max-width:1120px;margin:auto}
+.m08 .sec{padding:clamp(48px,10cqi,100px) clamp(16px,5cqi,56px)}
+.m08 .sec.alt{background:var(--surf);border-block:1px solid var(--line)}
+.m08 h1,.m08 h2,.m08 h3{font-family:var(--hf);line-height:1.05}
+.m08 h2.sh{font-size:clamp(1.9rem,6cqi,3.6rem);letter-spacing:-.01em;margin:10px 0 14px}
+.m08 .sub{max-width:62ch;color:var(--mut)}
+.m08 .hero{position:relative;padding-top:clamp(56px,12cqi,120px);background:radial-gradient(60% 70% at 85% 0,var(--glow),transparent),linear-gradient(90deg,color-mix(in srgb,var(--line) 45%,transparent) 1px,transparent 1px) 0 0/72px 100%}
+.m08 .mega{font-size:clamp(3.2rem,17cqi,10.5rem);font-weight:700;letter-spacing:-.03em;margin:14px 0 4px;color:transparent;-webkit-text-stroke:1.5px var(--fg);animation:in .9s both}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+.m08 .hl{font-size:clamp(1.9rem,6.4cqi,4.3rem);font-weight:700;letter-spacing:-.015em;max-width:15ch;margin:26px 0 20px}
+.m08 .hl em{font-style:normal;color:var(--red)}
+.m08 .lead{font-size:clamp(1rem,2.2cqi,1.2rem);max-width:60ch;color:var(--mut)}
+.m08 .bio{display:inline-block;margin:26px 0 30px;padding:10px 14px;border-left:3px solid var(--olive);background:var(--surf);font:500 13px var(--mf);color:var(--fg)}
+.m08 .row{display:flex;flex-wrap:wrap;gap:12px}
+.m08 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;background:var(--red);color:#fff;border:1px solid var(--red);font:600 12.5px var(--mf);letter-spacing:.14em;text-decoration:none;cursor:pointer;border-radius:2px;transition:.2s}
+.m08 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 26px var(--glow)}
+.m08 .btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.m08 .btn.ghost:hover{border-color:var(--red)}
+.m08 .btn.sm{padding:10px 16px;font-size:11px}
+.m08 .btn[disabled]{opacity:.65;cursor:progress;transform:none}
+.m08 .spin{display:none;width:14px;height:14px;border:2px solid #fff4;border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
+.m08 [aria-busy=true] .spin{display:block}
+@keyframes sp{to{transform:rotate(1turn)}}
+.m08 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:36px}
+.m08 .card{position:relative;padding:24px;background:var(--surf);border:1px solid var(--line);transition:.25s;text-decoration:none;color:inherit}
+.m08 .alt .card{background:var(--bg)}
+.m08 .card::before{content:"";position:absolute;top:-1px;left:-1px;width:18px;height:18px;border:2px solid var(--red);border-right:0;border-bottom:0;transition:.25s}
+.m08 .card:hover{transform:translateY(-3px);border-color:var(--olive)}
+.m08 .card:hover::before{width:34px;height:34px}
+.m08 .card h3{font-size:1.15rem;letter-spacing:.04em;margin:14px 0 8px}
+.m08 .card p{color:var(--mut);font-size:.95rem}
+.m08 .panel{margin-top:34px;padding:clamp(18px,4.5cqi,44px);background:var(--surf);border:1px solid var(--line);border-top:3px solid var(--red)}
+.m08 .fg{display:grid;grid-template-columns:1fr 1fr;gap:22px 20px}
+.m08 .full{grid-column:1/-1}
+@container (max-width:700px){.m08 .fg{grid-template-columns:1fr}}
+.m08 label{display:block;margin-bottom:8px;font:500 11.5px var(--mf);letter-spacing:.14em;color:var(--mut)}
+.m08 label i{color:var(--red);font-style:normal}
+.m08 input,.m08 select,.m08 textarea{width:100%;padding:13px 14px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:2px;font:inherit;font-size:.97rem;transition:border-color .2s,box-shadow .2s}
+.m08 textarea{min-height:150px;resize:vertical}
+.m08 input:hover,.m08 select:hover,.m08 textarea:hover{border-color:var(--mut)}
+.m08 input:focus,.m08 select:focus,.m08 textarea:focus{outline:0;border-color:var(--red);box-shadow:0 0 0 3px var(--glow)}
+.m08 select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:38px}
+.m08 [aria-invalid=true]{border-color:var(--red)}
+.m08 .err{margin-top:6px;font:12px var(--mf);color:var(--red)}
+.m08 .err:empty{display:none}
+.m08 .trap{position:absolute;left:-9999px}
+.m08 .send{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:28px}
+.m08 .send p{font-size:.9rem;color:var(--mut)}
+.m08 .send a,.m08 .sub a{color:var(--fg);text-underline-offset:3px}
+.m08 .status{margin-top:24px;padding:18px 20px;border:1px solid var(--line);border-left:4px solid var(--mut);background:var(--bg)}
+.m08 .status.ok{border-left-color:var(--olive)}
+.m08 .status.bad{border-left-color:var(--red)}
+.m08 .status.info{border-left-color:var(--fg)}
+.m08 .status h3{font-size:1.05rem;margin-bottom:6px}
+.m08 .status p{color:var(--mut);font-size:.95rem}
+.m08 .status .row{margin-top:14px}
+.m08 .soc{display:flex;flex-direction:column;gap:6px;min-height:170px}
+.m08 .soc .ic{width:34px;height:34px;color:var(--red);margin-bottom:auto;transition:.25s}
+.m08 .soc:hover .ic{transform:scale(1.12) rotate(-4deg)}
+.m08 .soc b{font:700 1.15rem var(--hf);letter-spacing:.14em}
+.m08 .soc span{color:var(--mut);font-size:.92rem}
+.m08 .soc em{position:absolute;top:18px;right:20px;font-style:normal;color:var(--mut);transition:.25s}
+.m08 .soc:hover em{color:var(--red);transform:translate(3px,-3px)}
+.m08 .direct{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;margin-top:36px;padding:clamp(20px,4cqi,36px);background:var(--surf);border:1px solid var(--line);border-left:4px solid var(--olive)}
+.m08 .direct h3{font-size:clamp(1.5rem,4cqi,2.2rem);margin:6px 0}
+.m08 .direct .em{font:500 14px var(--mf);color:var(--fg);word-break:break-all;margin-top:12px}
+.m08 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:36px;counter-reset:s}
+.m08 .step{padding:22px 4px 0;border-top:2px solid var(--line);position:relative}
+.m08 .step::before{content:"";position:absolute;top:-2px;left:0;width:48px;border-top:2px solid var(--red)}
+.m08 .step b{display:block;font:700 3rem/1 var(--hf);color:transparent;-webkit-text-stroke:1px var(--mut);margin-bottom:12px}
+.m08 .step h3{font-size:1.1rem;letter-spacing:.05em;margin-bottom:8px}
+.m08 .step p{color:var(--mut);font-size:.95rem}
+.m08 .note{margin-top:26px}
+.m08 .close{position:relative;text-align:center;padding:clamp(72px,16cqi,170px) clamp(16px,5cqi,56px);background:radial-gradient(70% 80% at 50% 115%,var(--glow),transparent 70%),var(--surf);border-top:1px solid var(--line);overflow:hidden}
+.m08 .close::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,var(--glow) 50%,transparent 55%) 0 0/100% 200%;animation:scan 7s linear infinite;pointer-events:none}
+@keyframes scan{to{background-position:0 -200%}}
+.m08 .close>*{position:relative;z-index:1}
+.m08 .close h2{font-size:clamp(2rem,8.2cqi,5.6rem);font-weight:700;letter-spacing:-.02em;max-width:16ch;margin:20px auto}
+.m08 .close .row{justify-content:center;margin:30px 0}
+.m08 .chan{display:inline-flex;align-items:center;gap:9px}
+.m08 .chan i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pl 1.6s infinite;box-shadow:0 0 0 0 var(--red)}
+.m08 .foot{padding:20px;text-align:center;border-top:1px solid var(--line)}
+.m08 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--steel);color:var(--fg);padding:11px 18px;border:1px solid var(--olive);font:12px var(--mf);z-index:50;max-width:92cqi;transition:.3s}
+.m08 #toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.m08 *,.m08 *::before,.m08 *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
