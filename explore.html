@@ -47,7 +47,28 @@
       <div class="meta">SYSTEM STATUS: <b>ONLINE</b><br>AVAILABLE MODULES: <b>09</b><br>CIRCUIT: <b>SILVERSTONE GP</b><br>NAVIGATION MODE: <b>TRACK SELECT</b></div>
     </div>
     <div class="mgrid">
-      <div class="trkwrap"><svg id="trk" viewBox="30 -50 960 600" role="group" aria-label="Interactive Silverstone Grand Prix circuit with nine portfolio checkpoints"></svg></div>
+      <div class="trkwrap">
+        <div class="cnav" aria-label="Circuit navigation">
+          <div class="cnav-prog">
+            <span class="cnav-lbl mono">CIRCUIT NAVIGATION</span>
+            <b id="cnavcount" class="cnav-count mono">00 / 09</b>
+            <span id="cnavname" class="cnav-name mono">FULL CIRCUIT</span>
+          </div>
+          <div class="cnav-ctl">
+            <button type="button" data-cnav="prev" aria-label="Previous checkpoint">PREVIOUS</button>
+            <button type="button" data-cnav="next" aria-label="Next checkpoint">NEXT</button>
+            <button type="button" data-cnav="overview" aria-label="Reset camera to full circuit overview">OVERVIEW</button>
+          </div>
+          <div class="cnav-bar" id="cnavbar" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"></div>
+        </div>
+        <div class="trkstage">
+          <svg id="trk" viewBox="30 -50 960 600" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Interactive Silverstone Grand Prix circuit with nine portfolio checkpoints"></svg>
+          <div class="trk-hint" id="trkhint" role="status">
+            <strong>SCROLL TO EXPLORE MODULES</strong>
+            <small>SELECT A CHECKPOINT TO PREVIEW ITS DESTINATION</small>
+          </div>
+        </div>
+      </div>
       <aside id="panel" aria-live="polite"></aside>
     </div>
     <div class="minibox"><svg id="mini" viewBox="70 -12 810 502" aria-hidden="true"></svg><p>SILVERSTONE GP · 5.891 KM · 18 CORNERS</p></div>
