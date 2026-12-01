@@ -1,9 +1,9 @@
 /* =====================================================================
-   SHADOWBORN — shared configuration (edit freely; no build step)
-   • SB.MODULES   the nine modules in fixed order: titles, numbers, routes, Explore copy
-   • SB.ROUTES    top-level pages
-   • SB.EXTERNAL  external account URLs
-   • SB.ASSETS    asset folders       • SB.IMAGES   About Me image slots
+   SHADOWBORN â€” shared configuration (edit freely; no build step)
+   â€¢ SB.MODULES   the nine modules in fixed order: titles, numbers, routes, Explore copy
+   â€¢ SB.ROUTES    top-level pages
+   â€¢ SB.EXTERNAL  external account URLs
+   â€¢ SB.ASSETS    asset folders       â€¢ SB.IMAGES   About Me image slots
    All paths are written relative to the SITE ROOT. SB.url() turns them into paths that work from
    index.html (root) and from modules/ (set via <html data-root="" | "../">).
    ===================================================================== */
@@ -16,21 +16,21 @@
  SB.pd=function(n){return String(n).padStart(2,'0')};
  /* Admin API (Cloudflare Worker). Fill in once after deploying the worker, e.g. https://shadowborn-admin.<account>.workers.dev (no trailing slash).
     Used by /admin/ and by ?preview=1 draft previews. Leave empty to disable both. See docs/ADMIN_PANEL_SETUP.md. */
- SB.API='';
+ SB.API='https://shadowborn-admin.shadowborn-admin.workers.dev';
 
  SB.ROUTES={home:'index.html',explore:'explore.html',contact:'modules/module-08-contact.html'};
 
- /* s = short name (navigation) · t = checkpoint title · i = short label · loc = circuit location · d = Explore panel copy */
+ /* s = short name (navigation) Â· t = checkpoint title Â· i = short label Â· loc = circuit location Â· d = Explore panel copy */
  SB.MODULES=[
-  {n:1,s:'ABOUT ME',slug:'about',file:'modules/module-01-about.html',t:'ABOUT ME',i:'IDENTITY',loc:'START / FINISH · HAMILTON STRAIGHT',d:'A space for who I am, how I think and what drives my approach to engineering and creativity.'},
-  {n:2,s:'JOURNEY LOG',slug:'journey',file:'modules/module-02-journey.html',t:'JOURNEY LOG',i:'TIMELINE',loc:'ABBEY · OPENING SECTION',d:'A chronological journey through my education, engineering development, creative pursuits, projects and personal milestones.'},
-  {n:3,s:'EDUCATION',slug:'education',file:'modules/module-03-education.html',t:'EDUCATION',i:'ACADEMIC RECORD',loc:'FARM · VILLAGE',d:'My academic journey and the foundations behind my software engineering studies.'},
-  {n:4,s:'WORK',slug:'work',file:'modules/module-04-work.html',t:'WORK',i:'EXPERIENCE',loc:'THE LOOP · AINTREE',d:'Career status, practical experience and the creative venture I am building.'},
-  {n:5,s:'ENGINEERING LAB',slug:'engineering-lab',file:'modules/module-05-engineering-lab.html',t:'SOFTWARE / AI ENGINEERING PROJECTS',i:'ENGINEERING LAB',loc:'BROOKLANDS · LUFFIELD',d:'Software applications, engineering experiments, AI projects and technical explorations, synced live from GitHub.'},
-  {n:6,s:'PHOTOGRAPHY',slug:'photography',file:'modules/module-06-photography.html',t:'PHOTOGRAPHY',i:'VISUAL ARCHIVE',loc:'WOODCOTE · COPSE',d:'Photographic work, certificates and recognition, visual storytelling and the way I see the world.'},
-  {n:7,s:'GAME STUDIO',slug:'game-studio',file:'modules/module-07-game-studio.html',t:'GAME DEVELOPMENT',i:'GAME STUDIO',loc:'MAGGOTTS · BECKETTS',d:'Game projects, prototypes and interactive experiments you can play right here.'},
-  {n:8,s:'CONTACT',slug:'contact',file:'modules/module-08-contact.html',t:'CONTACT | PROJECTS OPEN TO',i:'MISSIONS AVAILABLE',loc:'CHAPEL · HANGAR STRAIGHT',d:'Ways to get in touch, the kinds of projects I am open to, and my social profiles.'},
-  {n:9,s:'HOBBIES',slug:'hobbies',file:'modules/module-09-hobbies.html',t:'HOBBIES',i:'OFF DUTY',loc:'VALE · CLUB',d:'The interests and pursuits beyond engineering: Formula 1 and PUBG Mobile.'}
+  {n:1,s:'ABOUT ME',slug:'about',file:'modules/module-01-about.html',t:'ABOUT ME',i:'IDENTITY',loc:'START / FINISH Â· HAMILTON STRAIGHT',d:'A space for who I am, how I think and what drives my approach to engineering and creativity.'},
+  {n:2,s:'JOURNEY LOG',slug:'journey',file:'modules/module-02-journey.html',t:'JOURNEY LOG',i:'TIMELINE',loc:'ABBEY Â· OPENING SECTION',d:'A chronological journey through my education, engineering development, creative pursuits, projects and personal milestones.'},
+  {n:3,s:'EDUCATION',slug:'education',file:'modules/module-03-education.html',t:'EDUCATION',i:'ACADEMIC RECORD',loc:'FARM Â· VILLAGE',d:'My academic journey and the foundations behind my software engineering studies.'},
+  {n:4,s:'WORK',slug:'work',file:'modules/module-04-work.html',t:'WORK',i:'EXPERIENCE',loc:'THE LOOP Â· AINTREE',d:'Career status, practical experience and the creative venture I am building.'},
+  {n:5,s:'ENGINEERING LAB',slug:'engineering-lab',file:'modules/module-05-engineering-lab.html',t:'SOFTWARE / AI ENGINEERING PROJECTS',i:'ENGINEERING LAB',loc:'BROOKLANDS Â· LUFFIELD',d:'Software applications, engineering experiments, AI projects and technical explorations, synced live from GitHub.'},
+  {n:6,s:'PHOTOGRAPHY',slug:'photography',file:'modules/module-06-photography.html',t:'PHOTOGRAPHY',i:'VISUAL ARCHIVE',loc:'WOODCOTE Â· COPSE',d:'Photographic work, certificates and recognition, visual storytelling and the way I see the world.'},
+  {n:7,s:'GAME STUDIO',slug:'game-studio',file:'modules/module-07-game-studio.html',t:'GAME DEVELOPMENT',i:'GAME STUDIO',loc:'MAGGOTTS Â· BECKETTS',d:'Game projects, prototypes and interactive experiments you can play right here.'},
+  {n:8,s:'CONTACT',slug:'contact',file:'modules/module-08-contact.html',t:'CONTACT | PROJECTS OPEN TO',i:'MISSIONS AVAILABLE',loc:'CHAPEL Â· HANGAR STRAIGHT',d:'Ways to get in touch, the kinds of projects I am open to, and my social profiles.'},
+  {n:9,s:'HOBBIES',slug:'hobbies',file:'modules/module-09-hobbies.html',t:'HOBBIES',i:'OFF DUTY',loc:'VALE Â· CLUB',d:'The interests and pursuits beyond engineering: Formula 1 and PUBG Mobile.'}
  ];
  SB.module=function(n){return SB.MODULES[n-1]};
 
