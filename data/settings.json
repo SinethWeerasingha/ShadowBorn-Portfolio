@@ -1,0 +1,17 @@
+{
+  "siteTitle": "SHADOWBORN — M. Sineth Chanthula Weerasingha",
+  "description": "SHADOWBORN — personal engineering portfolio of M. Sineth Chanthula Weerasingha: software engineering, AI, game development and photography.",
+  "logoText": "SHADOWBORN",
+  "logoSubtext": "PERSONAL ENGINEERING SYSTEM",
+  "homeIntro": "Exploring software engineering, artificial intelligence and creative technologies through building, experimentation and visual storytelling.",
+  "footerTagline": "THINK BEYOND. BUILD WHAT’S NEXT.",
+  "favicon": "",
+  "ogTitle": "",
+  "ogImage": "",
+  "theme": {
+    "darkAccentRed": "",
+    "darkAccentOlive": "",
+    "lightAccentRed": "",
+    "lightAccentOlive": ""
+  }
+}

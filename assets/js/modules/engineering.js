@@ -1,5 +1,5 @@
 /* SHADOWBORN — Module 05 / Engineering Lab: GitHub REST API discovery, cache, search / filter / sort, language analytics */
-(function(){
+SB.withData(['engineering-lab'],function(D){
 "use strict";
 const GITHUB_CONFIG={username:SB.EXTERNAL.githubUser,profileUrl:SB.EXTERNAL.github,apiBase:"https://api.github.com",perPage:100,excludeForks:true,excludeArchived:true,
  cacheDuration:5*60*1000,           // cached data younger than this is painted instantly; a live fetch ALWAYS runs on open
@@ -22,11 +22,7 @@ const MOCK_DATA={profile:{avatar_url:"",public_repos:4,followers:0,following:0},
  {id:4,name:"mock-unclassified",description:null,language:null,topics:[],stargazers_count:0,forks_count:0,created_at:"2026-04-01T00:00:00Z",updated_at:"2026-08-01T00:00:00Z",html_url:C.profileUrl}]};
 
 /* Starter projects: shown at once and used as fallback if the API fails. Live GitHub data replaces them (matched by owner/repo). */
-const SEEDS=[
- {name:"File Converter to TXT",url:"https://github.com/SinethWeerasingha/file-converter-to-txt",desc:"A browser-based tool that combines folders or selected files into a single plain-text file, supporting PDF and DOCX text extraction.",cat:"tools",art:"convert"},
- {name:"Grid-Fall",url:"https://github.com/SinethWeerasingha/Grid-Fall",desc:"A grid-based tower defense game where tower placement changes enemy routes, featuring flow-field pathfinding and upgradeable towers.",cat:"game",art:"grid"},
- {name:"Last Signal",url:"https://github.com/SinethWeerasingha/Last-Signal",desc:"A top-down arena survival shooter where players fight through 20 waves of rogue machines, collect upgrades, and reach extraction.",cat:"game",art:"signal"},
- {name:"Iron Front",url:"https://github.com/SinethWeerasingha/Iron-front",desc:"A WWII vehicle combat game featuring tanks, fighter aircraft, supply trucks, and a 12-mission campaign.",cat:"game",art:"front"}];
+const SEEDS=D['engineering-lab'].projects.slice().sort((a,b)=>(a.order||0)-(b.order||0)).map(p=>({...p}));
 SEEDS.forEach(x=>x.key=new URL(x.url).pathname.slice(1).toLowerCase());
 /* Static, trusted artwork (no GitHub data inside). */
 const ART={
@@ -71,9 +67,9 @@ const RepositoryManager={
  profile:null,raw:null,list:[],fallback:true,sums:{},fb:null,syncedAt:null,status:"sync",stale:false,error:null,busy:false,
  key:r=>(r.full_name||`${C.username}/${r.name}`).toLowerCase(),
  norm(r,s){
-  if(!r)return{title:s.name,name:s.name,key:s.key,html_url:s.url,description:s.desc,topics:[],language:null,stargazers_count:null,forks_count:null,updated_at:null,created_at:null,cat:s.cat,art:s.art,seed:true};
+  if(!r)return{title:s.name,name:s.name,key:s.key,html_url:s.url,description:s.desc,topics:[],language:null,stargazers_count:null,forks_count:null,updated_at:null,created_at:null,cat:s.cat,art:s.art,seed:true,status:s.status,image:s.image,topics:Array.isArray(s.tags)?s.tags.slice():[]};
   const key=this.key(r);
-  return{...r,key,title:s?s.name:r.name,description:r.description||(s&&s.desc)||this.sums[key]||null,topics:r.topics||[],cat:s?s.cat:ProjectClassifier.classify(r),art:s&&s.art}},
+  return{...r,key,title:s?s.name:r.name,description:r.description||(s&&s.desc)||this.sums[key]||null,topics:[...new Set([...(r.topics||[]),...((s&&s.tags)||[])])],cat:s?s.cat:ProjectClassifier.classify(r),art:s&&s.art,status:s&&s.status,image:s&&s.image}},
  build(){const u=C.username.toLowerCase(),sd=r=>SEEDS.find(x=>x.key===this.key(r));
   this.fallback=!this.raw;
   this.list=this.raw?this.raw.filter(r=>!r.private&&r.name.toLowerCase()!==u&&(sd(r)||!(C.excludeForks&&r.fork)&&!(C.excludeArchived&&r.archived))).map(r=>this.norm(r,sd(r))):SEEDS.map(x=>this.norm(null,x))},
@@ -126,7 +122,7 @@ const ProjectRenderer={
  card(r,big,tag){ /* the whole card is ONE link; it contains no other interactive element */
   const u=safe(r.html_url,["github.com"]),a=el(u?"a":"div","card"+(big?" big":""));
   if(u){a.href=u;a.target="_blank";a.rel="noopener noreferrer"}
-  const top=el("div","row");top.append(el("span","cat",CATS[r.cat]),el("span","st","PUBLIC"+(tag?" / "+tag:"")));
+  const top=el("div","row");top.append(el("span","cat",CATS[r.cat]),el("span","st","PUBLIC"+(r.status?" / "+String(r.status).toUpperCase():"")+(tag?" / "+tag:"")));
   const h=el("h3");h.append(el("span",null,r.title));if(u){const x=el("span","ext","↗");x.setAttribute("aria-hidden","true");h.append(x)}
   const d=el("p","desc"+(r.description?"":" none"),r.description||"Explore the source code and development details on GitHub.");
   const m=el("div","meta");
@@ -134,7 +130,8 @@ const ProjectRenderer={
   if(r.stargazers_count!=null)m.append(el("span",null,r.stargazers_count+" stars"),el("span",null,r.forks_count+" forks"));
   if(r.updated_at)m.append(el("span",null,"Updated "+fmt(r.updated_at)));
   if(r.seed)m.append(el("span",null,"Live stats unavailable"));
-  a.append(this.art(r,big),top,h,d);
+  const artEl=this.art(r,big);if(r.image&&/^assets\//.test(r.image)){const im=document.createElement("img");im.src=SB.url(r.image);im.alt="";im.loading="lazy";im.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:cover";im.onerror=()=>im.remove();artEl.style.position="relative";artEl.append(im)}
+  a.append(artEl,top,h,d);
   if(r.topics.length){const tg=el("div","tags");r.topics.slice(0,5).forEach(t=>tg.append(el("span",null,t)));if(r.topics.length>5)tg.append(el("span",null,"+"+(r.topics.length-5)));a.append(tg)}
   a.append(m);
   if(u)a.append(el("span","sr","Opens "+r.title+" on GitHub in a new tab"));
@@ -181,4 +178,4 @@ $("#more").onclick=()=>{FM.limit+=C.pageSize;ProjectRenderer.all()};
 addEventListener("online",()=>{RM.sync()});
 addEventListener("offline",()=>{RM.error={type:"network"};RM.setStatus("off");ProjectRenderer.status()});
 RM.init();
-})();
+});

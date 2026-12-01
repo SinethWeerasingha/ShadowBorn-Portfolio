@@ -1,0 +1,39 @@
+{
+  "hero": {
+    "name": "M. SINETH CHANTHULA WEERASINGHA",
+    "role": "Undergraduate Software Engineer",
+    "interests": "Photographer / Game Developer / AI Enthusiast",
+    "statement": "Curious about what’s under the hood. Driven by what’s possible.",
+    "intro": "I’m an undergraduate software engineer with a passion for technology, artificial intelligence and creative experiences. From exploring how machines work to building digital experiences and capturing moments through photography, I enjoy understanding things beneath the surface and discovering what can be created next."
+  },
+  "story": {
+    "kicker": "It started with understanding how things work.",
+    "left": [
+      "My curiosity about technology started long before I became interested in software engineering.",
+      "I’ve always been more interested in understanding the technology behind an innovation than simply looking at the finished product.",
+      "Take a car, for example. Rather than just appreciating its appearance, I’d find myself wondering what engine it had, why that particular engine was chosen, how it worked and what made it suitable for its purpose."
+    ],
+    "right": [
+      "That curiosity gradually extended into the virtual world. Exploring digital environments and understanding what made them possible eventually led me towards software engineering.",
+      "What started as an interest in understanding how things work has grown into an interest in building them myself.",
+      "Today, my curiosity is increasingly drawn towards artificial intelligence. I’m particularly interested in machine learning, large language models and AI agents, and the possibilities they create.",
+      "For me, learning technology is not just about keeping up with what’s new. It’s about understanding what makes it work and exploring what can be done with it."
+    ]
+  },
+  "skills": {
+    "languages": [
+      "Python",
+      "C++",
+      "C#",
+      "Java",
+      "HTML"
+    ],
+    "tools": [
+      "Unity",
+      "Docker"
+    ]
+  },
+  "images": {
+    "ambF1": "assets/img/automotive.JPG"
+  }
+}

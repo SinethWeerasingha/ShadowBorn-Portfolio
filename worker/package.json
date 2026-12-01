@@ -1,0 +1,13 @@
+{
+  "name": "shadowborn-admin-api",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "SHADOWBORN admin API (Cloudflare Worker): GitHub OAuth + TOTP + e-mail OTP, content and media publishing through the GitHub API",
+  "scripts": {
+    "test": "node test/crypto-qr.test.mjs && node test/auth-api.test.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": { "wrangler": "^3.0.0" }
+}

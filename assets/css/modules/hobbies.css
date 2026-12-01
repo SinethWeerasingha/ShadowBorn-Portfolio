@@ -1,7 +1,7 @@
 /* SHADOWBORN — HOBBIES (module 09)
    Module-specific styles only. Every selector is scoped under .m09; colours and fonts come from tokens.css.
    (Header, navigation, theme and preview styles live in the shared stylesheets.) */
-.m09{--pad:3rem;--ln:#ffffff26;background:var(--bg);color:var(--fg);font:400 1rem/1.65 var(--bf);min-height:100vh}
+.m09{--pad:var(--gutter);--ln:#ffffff26;background:var(--bg);color:var(--fg);font:400 1rem/1.65 var(--bf);min-height:100vh}
 :root[data-theme=light] .m09{--ln:#20272b29}
 .m09 .jump{position:sticky;top:calc(var(--hh) + env(safe-area-inset-top,0px));z-index:25;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
 @keyframes pl{50%{opacity:.3}}
@@ -16,14 +16,14 @@
 .m09 .jump span{margin-right:auto;color:var(--mut);padding:.55rem 0;white-space:nowrap}
 .m09 .jump a{padding:.55rem 0 .5rem;border-bottom:2px solid transparent;color:var(--mut)}
 .m09 .jump [aria-current=true]{border-color:var(--red);color:var(--fg)}
-.m09 .sec{padding:clamp(3rem,9cqi,6.5rem) var(--pad);border-top:1px solid var(--ln);scroll-margin-top:6.5rem}
+.m09 .sec{padding:var(--section-y) var(--pad);border-top:1px solid var(--ln);scroll-margin-top:6.5rem}
 .m09 .hero{border-top:0;padding-top:clamp(2.5rem,7cqi,5.5rem)}
-.m09 .in{max-width:1200px;margin:0 auto}
-.m09 .eb{font:500 .72rem var(--mf);letter-spacing:.14em;color:var(--olive);margin:0 0 .9rem;text-transform:uppercase}
-.m09 h1,.m09 h2{font-family:var(--hf);text-transform:uppercase;letter-spacing:-.025em;line-height:1.02;font-weight:700}
-.m09 h1{font-size:clamp(2.1rem,9.5cqi,7.2rem)}
+.m09 .in{max-width:var(--content-max);margin:0 auto}
+.m09 .eb{font:500 var(--fs-eyebrow) var(--mf);letter-spacing:var(--ls-eyebrow);color:var(--olive);margin:0 0 .9rem;text-transform:uppercase}
+.m09 h1,.m09 h2{font-family:var(--hf);text-transform:uppercase;letter-spacing:var(--ls-h2);line-height:var(--lh-h2);font-weight:700}
+.m09 h1{font-size:var(--fs-h1);line-height:var(--lh-h1);letter-spacing:var(--ls-h1)}
 .m09 h1::before{content:"";display:block;width:4rem;height:4px;background:var(--red);margin-bottom:1.4rem}
-.m09 h2{font-size:clamp(1.8rem,6cqi,3.7rem)}
+.m09 h2{font-size:var(--fs-h2)}
 .m09 .lead{max-width:62ch;color:var(--mut);font-size:1.1rem;margin-top:1.5rem}
 .m09 .split{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:3rem}
 .m09 .hp{position:relative;overflow:hidden;min-height:clamp(13rem,28cqi,21rem);padding:1.5rem;display:flex;flex-direction:column;justify-content:flex-end;gap:.3rem;border:1px solid var(--ln);background:var(--surf);transition:border-color .2s}
@@ -74,7 +74,8 @@
 .m09 .tier strong{display:block;font:700 clamp(2rem,6cqi,3.8rem)/1 var(--hf);letter-spacing:-.02em;text-transform:uppercase}
 .m09 .hxs{display:flex;gap:.45rem;align-items:center}
 .m09 .hx{width:1.6rem;height:1.8rem;background:var(--olive);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
-.m09 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.m09 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:.75rem}
+.m09 .stats div{min-width:0}.m09 .stats dd,.m09 .stats dt{overflow-wrap:anywhere}
 .m09 .stats div{display:flex;flex-direction:column-reverse;gap:.3rem;border:1px solid var(--ln);background:var(--surf);padding:1rem}
 .m09 .stats dd{font:700 clamp(1.7rem,4.2cqi,2.8rem)/1 var(--hf)}
 .m09 .stats dt{font:500 .64rem var(--mf);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
@@ -91,7 +92,7 @@
 .m09 .how summary{cursor:pointer;font:500 .74rem var(--mf);letter-spacing:.1em;color:var(--fg)}
 .m09 .how ol{padding-left:1.2rem;display:grid;gap:.5rem;margin-top:1rem}
 .m09 .how code{font:.8rem var(--mf);color:var(--fg)}
-.m09 .close h2{max-width:16ch;font-size:clamp(2rem,7.5cqi,5rem)}
+.m09 .close h2{max-width:16ch;font-size:var(--fs-h2-close)}
 .m09 .close .lead{max-width:56ch}
 .m09 .close .tg{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--ln);display:inline-block}
 .m09 .lb{width:min(96cqi,1100px);max-height:94vh;padding:1rem;border:1px solid var(--ln);background:var(--surf);color:var(--fg)}

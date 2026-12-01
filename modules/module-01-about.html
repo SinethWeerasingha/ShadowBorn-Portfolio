@@ -42,7 +42,7 @@
   <nav class="sb-crumb" aria-label="Breadcrumb"><ol><li>SHADOWBORN</li><li>COMMAND ROUTE</li><li aria-current="page">MODULE 01 / IDENTITY</li></ol></nav>
   <div class="sb-row"><a class="sb-lnk" href="../explore.html#module-01">[ ← BACK TO SILVERSTONE CIRCUIT ]</a><a class="sb-lnk" href="module-02-journey.html" rel="next">[ NEXT MODULE: 02 / JOURNEY LOG → ]</a></div>
 </div>
-<div class="module m01 about-view" id="content">
+<main class="module m01 about-view" id="content">
 <div class="rail-wrap"><nav class="rail" aria-label="Page sections"><a href="#ab-identity" data-sec-link="ab-identity"><span>IDENTITY</span></a><a href="#ab-story" data-sec-link="ab-story"><span>STORY</span></a><a href="#ab-dimensions" data-sec-link="ab-dimensions"><span>DIMENSIONS</span></a><a href="#ab-skills" data-sec-link="ab-skills"><span>SKILLS</span></a><a href="#ab-focus" data-sec-link="ab-focus"><span>CURRENT FOCUS</span></a><a href="#ab-mindset" data-sec-link="ab-mindset"><span>MINDSET</span></a><a href="#ab-interests" data-sec-link="ab-interests"><span>INTERESTS</span></a><a href="#ab-direction" data-sec-link="ab-direction"><span>DIRECTION</span></a><a href="#ab-snapshot" data-sec-link="ab-snapshot"><span>SNAPSHOT</span></a><a href="#ab-next" data-sec-link="ab-next"><span>NEXT</span></a></nav></div>
 <div class="ab-main">
 <!-- 01 HERO -->
@@ -50,11 +50,11 @@
   <div>
     <p class="mono">SHADOWBORN / IDENTITY MODULE</p>
     <h1 class="rv" id="abh">Behind the code.<br><span class="red">Beyond the ordinary.</span></h1>
-    <p class="ab-name">M. SINETH CHANTHULA WEERASINGHA</p>
-    <p class="mono">Undergraduate Software Engineer</p>
-    <p class="mono">Photographer / Game Developer / AI Enthusiast</p>
-    <p class="stmt rv">Curious about what’s under the hood. Driven by what’s possible.</p>
-    <p class="rv">I’m an undergraduate software engineer with a passion for technology, artificial intelligence and creative experiences. From exploring how machines work to building digital experiences and capturing moments through photography, I enjoy understanding things beneath the surface and discovering what can be created next.</p>
+    <p class="ab-name" data-bind="about.hero.name">M. SINETH CHANTHULA WEERASINGHA</p>
+    <p class="mono" data-bind="about.hero.role">Undergraduate Software Engineer</p>
+    <p class="mono" data-bind="about.hero.interests">Photographer / Game Developer / AI Enthusiast</p>
+    <p class="stmt rv" data-bind="about.hero.statement">Curious about what’s under the hood. Driven by what’s possible.</p>
+    <p class="rv" data-bind="about.hero.intro">I’m an undergraduate software engineer with a passion for technology, artificial intelligence and creative experiences. From exploring how machines work to building digital experiences and capturing moments through photography, I enjoy understanding things beneath the surface and discovering what can be created next.</p>
   </div>
   <figure class="rv">
     <div class="frame"><figure class="ph" data-img="portrait" data-p="pt" data-label="PORTRAIT"></figure></div>
@@ -67,13 +67,13 @@
   <p class="mono rv">MODULE 01.1 / MY STORY</p>
   <h2 class="rv">Curious about what’s under the hood.</h2>
   <div class="story">
-    <div class="rv">
+    <div class="rv" data-story="left">
       <p class="mono" style="margin-bottom:1rem">It started with understanding how things work.</p>
       <p class="lead">My curiosity about technology started long before I became interested in software engineering.</p>
       <p>I’ve always been more interested in understanding the technology behind an innovation than simply looking at the finished product.</p>
       <p>Take a car, for example. Rather than just appreciating its appearance, I’d find myself wondering what engine it had, why that particular engine was chosen, how it worked and what made it suitable for its purpose.</p>
     </div>
-    <div class="rv">
+    <div class="rv" data-story="right">
       <p>That curiosity gradually extended into the virtual world. Exploring digital environments and understanding what made them possible eventually led me towards software engineering.</p>
       <p>What started as an interest in understanding how things work has grown into an interest in building them myself.</p>
       <p>Today, my curiosity is increasingly drawn towards artificial intelligence. I’m particularly interested in machine learning, large language models and AI agents, and the possibilities they create.</p>
@@ -121,8 +121,8 @@
   <p class="mono rv">MODULE 01.3 / CAPABILITY PANEL</p>
   <h2 class="rv">The tools behind the ideas.</h2>
   <div class="skills rv">
-    <div><p class="mono" style="margin-bottom:12px">LANGUAGES &amp; FOUNDATIONS</p><span class="tag">Python</span><span class="tag">C++</span><span class="tag">C#</span><span class="tag">Java</span><span class="tag">HTML</span></div>
-    <div><p class="mono" style="margin-bottom:12px">TOOLS &amp; TECHNOLOGIES</p><span class="tag">Unity</span><span class="tag">Docker</span></div>
+    <div data-skills="languages"><p class="mono" style="margin-bottom:12px">LANGUAGES &amp; FOUNDATIONS</p><span class="tag">Python</span><span class="tag">C++</span><span class="tag">C#</span><span class="tag">Java</span><span class="tag">HTML</span></div>
+    <div data-skills="tools"><p class="mono" style="margin-bottom:12px">TOOLS &amp; TECHNOLOGIES</p><span class="tag">Unity</span><span class="tag">Docker</span></div>
   </div>
   <div class="cap rv">
     <div><p class="mono red">INT / SOFTWARE DEVELOPMENT</p><ul><li>Web development</li><li>Backend development</li><li>Application development</li></ul></div>
@@ -236,18 +236,19 @@
   <p class="mono red" style="margin-top:36px">THINK BEYOND. BUILD WHAT’S NEXT.</p>
 </div></section>
 </div>
-<footer class="ab-foot"><div class="wrap mono">SHADOWBORN — Curious about what’s under the hood. Driven by what’s possible.</div></footer>
 <div class="secbar" aria-hidden="true"><span id="abn">01 / 10</span><span id="abl">IDENTITY</span><i><b id="abp"></b></i></div>
 
-</div>
+</main>
 <nav class="modnav" aria-label="Module navigation" data-modnav><a class="mn-prev" href="module-09-hobbies.html" rel="prev"><small>← Previous module</small><b>09 / HOBBIES</b></a><a class="mn-explore" href="../explore.html#module-01"><small>Explore</small><b>Silverstone circuit</b></a><a class="mn-home" href="../index.html"><small>Home</small><b>Landing page</b></a><a class="mn-next" href="module-02-journey.html" rel="next"><small>Next module →</small><b>02 / JOURNEY LOG</b></a></nav>
 <footer class="sb-footer"><span>SHADOWBORN / MODULE 01 / ABOUT ME</span><span>THINK BEYOND. BUILD WHAT’S NEXT.</span></footer>
 </div>
 
 <script defer src="../assets/js/config.js"></script>
+<script defer src="../assets/js/data.js"></script>
 <script defer src="../assets/js/navigation.js"></script>
 <script defer src="../assets/js/preview.js"></script>
 <script defer src="../assets/js/modules/about.js"></script>
 <script defer src="../assets/js/interactions.js"></script>
+<script defer src="../assets/js/site.js"></script>
 </body>
 </html>

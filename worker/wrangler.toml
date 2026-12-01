@@ -1,0 +1,21 @@
+# SHADOWBORN admin API — Cloudflare Worker configuration.
+# Secrets (GITHUB_CLIENT_SECRET, SESSION_SECRET, TOTP_ENC_KEY, RESEND_API_KEY, GITHUB_TOKEN, ADMIN_GITHUB_ID, ADMIN_EMAIL, GITHUB_CLIENT_ID, EMAIL_FROM)
+# are NOT stored here: set them with `wrangler secret put NAME` (see docs/ADMIN_PANEL_SETUP.md).
+name = "shadowborn-admin"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+[[kv_namespaces]]
+binding = "ADMIN_KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"      # wrangler kv namespace create ADMIN_KV
+
+[vars]
+REPO_OWNER = "SinethWeerasingha"
+REPO_NAME = "ShadowBorn-Portfolio"
+REPO_BRANCH = "main"
+# the exact origin (no path, no trailing slash) the admin console is served from
+ALLOWED_ORIGIN = "https://sinethweerasingha.github.io"
+ADMIN_URL = "https://sinethweerasingha.github.io/ShadowBorn-Portfolio/admin"
+# "None" is required while the site (github.io) and the Worker (workers.dev) are on different sites.
+# With a custom domain for both (same registrable domain) use "Lax" — more robust against third-party-cookie blocking.
+COOKIE_SAMESITE = "None"

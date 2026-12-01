@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin sign-in — SHADOWBORN</title>
+<script src="../assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="login.css">
+</head>
+<body>
+<main class="lg">
+  <header class="lg-brand"><b>SHADOWBORN</b><span>ADMIN CONSOLE</span></header>
+  <section class="lg-card" aria-labelledby="lg-title">
+    <ol class="steps" aria-label="Verification steps">
+      <li id="s1"><i>1</i><span>GitHub</span></li><li id="s2"><i>2</i><span>Authenticator</span></li><li id="s3"><i>3</i><span>E-mail code</span></li>
+    </ol>
+    <h1 id="lg-title">Sign in</h1>
+    <p id="lg-sub" class="sub">Checking session…</p>
+    <div id="lg-msg" class="msg" role="alert" hidden></div>
+    <div id="lg-body"></div>
+  </section>
+  <p class="lg-foot">Restricted area. Access requires GitHub, an authenticator code and an e-mail code.<br><a href="../index.html">← Back to the portfolio</a></p>
+</main>
+<script src="../assets/js/config.js"></script>
+<script src="login.js"></script>
+</body>
+</html>

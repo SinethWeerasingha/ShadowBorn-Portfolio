@@ -1,8 +1,9 @@
 /* SHADOWBORN — Module 08 / Contact: enquiry form validation, mailto fallback, optional Formspree, copy-to-clipboard */
-(function(){
+SB.withData(['contact'],function(D){
+SB.bind(document,D);
 'use strict';
 const FORM_CONFIG = {
-  recipient: SB.EXTERNAL.email,
+  recipient: (D.contact&&D.contact.email)||SB.EXTERNAL.email,
   submissionMode: "mailto",   // set to "formspree" AND fill formspreeEndpoint to use a backend
   formspreeEndpoint: ""       // e.g. "https://formspree.io/f/yourFormId" (never invent one)
 };
@@ -107,4 +108,4 @@ class FormManager {
 }
 
 new FormManager(); new ContactManager();
-})();
+});

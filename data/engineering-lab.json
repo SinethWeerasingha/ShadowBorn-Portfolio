@@ -1,0 +1,36 @@
+{
+  "projects": [
+    {
+      "name": "File Converter to TXT",
+      "url": "https://github.com/SinethWeerasingha/file-converter-to-txt",
+      "desc": "A browser-based tool that combines folders or selected files into a single plain-text file, supporting PDF and DOCX text extraction.",
+      "cat": "tools",
+      "art": "convert",
+      "order": 1
+    },
+    {
+      "name": "Grid-Fall",
+      "url": "https://github.com/SinethWeerasingha/Grid-Fall",
+      "desc": "A grid-based tower defense game where tower placement changes enemy routes, featuring flow-field pathfinding and upgradeable towers.",
+      "cat": "game",
+      "art": "grid",
+      "order": 2
+    },
+    {
+      "name": "Last Signal",
+      "url": "https://github.com/SinethWeerasingha/Last-Signal",
+      "desc": "A top-down arena survival shooter where players fight through 20 waves of rogue machines, collect upgrades, and reach extraction.",
+      "cat": "game",
+      "art": "signal",
+      "order": 3
+    },
+    {
+      "name": "Iron Front",
+      "url": "https://github.com/SinethWeerasingha/Iron-front",
+      "desc": "A WWII vehicle combat game featuring tanks, fighter aircraft, supply trucks, and a 12-mission campaign.",
+      "cat": "game",
+      "art": "front",
+      "order": 4
+    }
+  ]
+}

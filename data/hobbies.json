@@ -1,0 +1,223 @@
+{
+  "images": [
+    {
+      "key": "hamilton",
+      "path": "assets/hobbies/f1/hamilton.jpg",
+      "alt": "Lewis Hamilton in a Mercedes Formula 1 setting",
+      "cap": "Lewis Hamilton / Mercedes era",
+      "fit": "cover",
+      "pos": "50% 25%"
+    },
+    {
+      "key": "mercedes",
+      "path": "assets/hobbies/f1/mercedes-team.jpg",
+      "alt": "Mercedes-AMG Petronas F1 team car or garage",
+      "cap": "Mercedes-AMG Petronas F1 Team",
+      "fit": "cover",
+      "pos": "50% 50%"
+    },
+    {
+      "key": "toto",
+      "path": "assets/hobbies/f1/toto-wolff.jpg",
+      "alt": "Toto Wolff in a Mercedes team environment",
+      "cap": "Toto Wolff / Mercedes team environment",
+      "fit": "cover",
+      "pos": "50% 20%"
+    },
+    {
+      "key": "w11",
+      "path": "assets/hobbies/f1/mercedes-w11.jpg",
+      "alt": "The 2020 Mercedes-AMG W11 Formula 1 car",
+      "cap": "Mercedes-AMG W11",
+      "fit": "cover",
+      "pos": "50% 50%"
+    },
+    {
+      "key": "livery",
+      "path": "assets/hobbies/f1/german-gp-2019-livery.jpg",
+      "alt": "Mercedes special livery at the 2019 German Grand Prix",
+      "cap": "2019 German Grand Prix special livery",
+      "fit": "cover",
+      "pos": "50% 50%"
+    },
+    {
+      "key": "bgp2020",
+      "path": "assets/hobbies/f1/british-gp-2020.jpg",
+      "alt": "Lewis Hamilton at the 2020 British Grand Prix",
+      "cap": "2020 British Grand Prix / final lap",
+      "fit": "cover",
+      "pos": "50% 50%"
+    },
+    {
+      "key": "bgp2008",
+      "path": "assets/hobbies/f1/british-gp-2008.jpg",
+      "alt": "Lewis Hamilton driving in the wet at the 2008 British Grand Prix",
+      "cap": "2008 British Grand Prix / wet conditions",
+      "fit": "cover",
+      "pos": "50% 50%"
+    },
+    {
+      "key": "eng",
+      "path": "assets/hobbies/f1/engineering.jpg",
+      "alt": "Technical detail of a Formula 1 car",
+      "cap": "F1 engineering / technology",
+      "fit": "cover",
+      "pos": "50% 50%"
+    },
+    {
+      "key": "reg",
+      "path": "assets/hobbies/f1/regulations.jpg",
+      "alt": "Close-up of an F1 engineering detail",
+      "cap": "Regulations / technical creativity",
+      "fit": "cover",
+      "pos": "50% 50%"
+    },
+    {
+      "key": "race",
+      "path": "assets/hobbies/f1/racecraft.jpg",
+      "alt": "Formula 1 cars racing through a corner",
+      "cap": "Driving styles / racecraft",
+      "fit": "cover",
+      "pos": "50% 50%"
+    },
+    {
+      "key": "career",
+      "path": "assets/hobbies/pubg/career-stats.png",
+      "alt": "PUBG Mobile career statistics screenshot",
+      "cap": "Career statistics screenshot",
+      "fit": "contain",
+      "pos": "50% 50%"
+    },
+    {
+      "key": "profile",
+      "path": "assets/hobbies/pubg/profile.png",
+      "alt": "PUBG Mobile player profile screenshot",
+      "cap": "Player profile screenshot",
+      "fit": "contain",
+      "pos": "50% 50%"
+    },
+    {
+      "key": "gameplay1",
+      "path": "assets/hobbies/pubg/gameplay-01.jpg",
+      "alt": "PUBG Mobile gameplay screenshot",
+      "cap": "Gameplay screenshot",
+      "fit": "contain",
+      "pos": "50% 50%"
+    }
+  ],
+  "pubgIntro": {
+    "eb": "02 / GAMING",
+    "h": "DROP IN. ADAPT. SURVIVE.",
+    "p": "PUBG Mobile is one of the games I enjoy playing. I like the combination of positioning, awareness, weapon selection, teamwork, and decision-making. Every match can develop differently, and adapting to the situation is part of the experience."
+  },
+  "pubgCareer": {
+    "name": "GraveWhisper",
+    "game": "PUBG Mobile",
+    "tier": "Conqueror",
+    "cycles": 3,
+    "stats": [
+      [
+        "Matches Played",
+        "1,052"
+      ],
+      [
+        "Wins",
+        "335"
+      ],
+      [
+        "Top 10",
+        "890"
+      ],
+      [
+        "K/D Ratio",
+        "5.20"
+      ],
+      [
+        "Eliminations",
+        "5,469"
+      ],
+      [
+        "Headshot Rate",
+        "15.5%"
+      ]
+    ]
+  },
+  "pubgProfile": {
+    "fields": [
+      [
+        "Player Name",
+        "GraveWhisperl"
+      ],
+      [
+        "UID",
+        "52225490557",
+        "uid"
+      ],
+      [
+        "Level",
+        "63"
+      ],
+      [
+        "Profile Badge",
+        "Lv.3"
+      ],
+      [
+        "Clan / Crew",
+        "TRKARAKURT"
+      ],
+      [
+        "Membership",
+        "Member"
+      ]
+    ],
+    "sections": [
+      "Season",
+      "History"
+    ],
+    "tags": [
+      "Rank Up",
+      "Squad",
+      "Lone Wolf",
+      "Casual"
+    ]
+  },
+  "pubgPreferences": [
+    [
+      "Seeking",
+      "Friends"
+    ],
+    [
+      "Availability",
+      "Every Day – All Day"
+    ],
+    [
+      "Usual Server",
+      "Asia"
+    ],
+    [
+      "Birthday Info",
+      "11/21",
+      "birthday"
+    ],
+    [
+      "Voice Chat Preference",
+      "Not specified"
+    ],
+    [
+      "Role",
+      "Commander – Gunslinger"
+    ],
+    [
+      "Preferred Firearms",
+      "M249"
+    ],
+    [
+      "Preferred Modes",
+      "Ranked Classic"
+    ]
+  ],
+  "privacy": {
+    "uid": true,
+    "birthday": true
+  }
+}

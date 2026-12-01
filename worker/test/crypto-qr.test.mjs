@@ -1,0 +1,22 @@
+import { totpVerify, hotp, base32Encode, base32Decode, newTotpSecret, otpauthUri, encryptSecret, decryptSecret, randomDigits, safeEqual } from '../src/util.js';
+import { qrSvg, qrMatrix } from '../src/qr.js';
+import fs from 'fs';
+let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
+// RFC 6238 vector: secret "12345678901234567890", T=59s -> 94287082 (8 digits) => 287082 (6 digits)
+const rfc = new TextEncoder().encode('12345678901234567890');
+ok(await hotp(rfc, Math.floor(59 / 30)) === '287082', 'RFC 6238 vector T=59 -> 287082');
+ok(await hotp(rfc, Math.floor(1111111109 / 30)) === '081804', 'RFC 6238 vector T=1111111109 -> 081804');
+const sec = base32Encode(rfc); ok(base32Encode(base32Decode(sec)) === sec && sec === 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ', 'base32 round trip');
+ok(await totpVerify(sec, '287082', 59000) === 1, 'totpVerify accepts current step');
+ok(await totpVerify(sec, '287082', 59000 + 30000) === 1, 'totpVerify accepts previous step (drift)');
+ok(await totpVerify(sec, '287082', 59000 + 90000) === null, 'totpVerify rejects stale code');
+ok(await totpVerify(sec, '000000', 59000) === null && await totpVerify(sec, 'abcdef', 59000) === null, 'totpVerify rejects wrong / malformed code');
+const key = Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString('base64');
+const packed = await encryptSecret(key, 'JBSWY3DPEHPK3PXP'); ok(await decryptSecret(key, packed) === 'JBSWY3DPEHPK3PXP' && !packed.includes('JBSWY'), 'AES-GCM round trip, ciphertext hides secret');
+let bad = false; try { await decryptSecret(Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString('base64'), packed); } catch { bad = true; } ok(bad, 'wrong key cannot decrypt');
+const ds = new Set(Array.from({ length: 200 }, () => randomDigits(6))); ok([...ds].every(d => /^\d{6}$/.test(d)) && ds.size > 150, 'randomDigits: 6 digits, well distributed');
+ok(await safeEqual('123456', '123456') && !(await safeEqual('123456', '123457')), 'safeEqual');
+const uri = otpauthUri(newTotpSecret(), 'sineth', 'SHADOWBORN Admin'); ok(uri.startsWith('otpauth://totp/'), 'otpauth URI');
+fs.writeFileSync('/tmp/qr_test.svg', qrSvg(uri, { px: 400 })); fs.writeFileSync('/tmp/qr_uri.txt', uri);
+const cases = ['hello', 'A'.repeat(120), uri, 'x'.repeat(190)]; fs.writeFileSync('/tmp/qr_cases.json', JSON.stringify(cases.map(t => ({ text: t, m: qrMatrix(t).map(r => r.map(b => b ? 1 : 0)) }))));
+console.log(fails ? fails + ' FAILED' : 'ALL PASSED'); process.exit(fails ? 1 : 0);

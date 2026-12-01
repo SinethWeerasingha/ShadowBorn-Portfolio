@@ -44,7 +44,10 @@ assets/css/modules/          one stylesheet per module, every selector scoped to
 assets/js/                   config.js (modules, routes, external links), theme.js, preview.js, navigation.js, interactions.js, landing.js, explore.js
 assets/js/modules/           one script per module (about, journey, education, engineering, photography, game-studio, contact, hobbies)
 assets/img, certificates, photography/<category>, hobbies/{f1,pubg}, games/<slug>   your files go here
-docs/                        PROJECT_STRUCTURE.md, ASSET_GUIDE.md, INTEGRATION_NOTES.md
+admin/                       admin console (login.html, index.html, admin.js, …)
+data/                        editable content (JSON) read by the public modules
+worker/                      Cloudflare Worker: admin API + tests
+docs/                        PROJECT_STRUCTURE.md, ASSET_GUIDE.md, INTEGRATION_NOTES.md, ADMIN_PANEL_SETUP.md, …
 ```
 
 Edit colours and fonts **only** in `assets/css/tokens.css`. Edit module names, routes and social URLs in `assets/js/config.js`.
@@ -77,7 +80,11 @@ The full list of expected filenames is in [`docs/ASSET_GUIDE.md`](docs/ASSET_GUI
 Dark/light theme and the Desktop/Mobile preview switch are in the header of every page and are remembered across pages
 (`localStorage` keys `sb-theme`, `sb-preview`). Layouts use container queries on `#app`, so the 390px mobile preview behaves like a real phone.
 
+## Admin console (`/admin/`)
+Private content and image management with a three-step login (GitHub OAuth → authenticator code → e-mail code), backed by the Cloudflare Worker in `worker/`.
+Editable content lives in `data/*.json`; the public modules read it. Full step-by-step setup: [`docs/ADMIN_PANEL_SETUP.md`](docs/ADMIN_PANEL_SETUP.md). Until `SB.API` (in `assets/js/config.js`) is set, the console shows a setup message and the site works exactly as before.
+
 ## Notes
 
 - Module 05 reads the public GitHub REST API for the user set in `config.js` (rate limits apply; results are cached).
-- Module 06 uploads are stored in your browser (IndexedDB) only and are hidden from visitors; owner tools are described in `docs/ADMIN_NOTES.md`. To publish photos, add the files to the repository.
+- Photographs, images and content are published through the admin console (it commits to the repository). The old browser-local upload tools are hidden (see `docs/ADMIN_NOTES.md`).

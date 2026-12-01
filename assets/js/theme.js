@@ -3,8 +3,6 @@
 (function(){
  var root=document.documentElement,KEY='sb-theme';
  root.classList.add('js');
- /* owner mode: ?admin=1 turns on local management tools on this device, ?admin=0 turns them off (nothing is shown to visitors) */
- try{var q=new URLSearchParams(location.search).get('admin');if(q==='1')localStorage.setItem('sb-admin','1');else if(q==='0')localStorage.removeItem('sb-admin');if(localStorage.getItem('sb-admin')==='1')root.classList.add('sb-admin')}catch(e){}
  function read(){try{var t=localStorage.getItem(KEY);return t==='light'||t==='dark'?t:null}catch(e){return null}}
  function mark(){var t=root.dataset.theme;[].forEach.call(document.querySelectorAll('[data-th]'),function(b){b.setAttribute('aria-pressed',String(b.dataset.th===t))})}
  function set(t,save){

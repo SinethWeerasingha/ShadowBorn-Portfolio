@@ -33,6 +33,24 @@
   --bf:'Inter',system-ui,sans-serif;           /* body */
   --mf:'IBM Plex Mono',ui-monospace,Menlo,monospace; /* technical information */
 
+  /* type scale (container-based: identical in the Mobile preview and on real phones) */
+  --fs-display:clamp(2.75rem,11cqi,8rem);     /* single-word page titles: PHOTOGRAPHY, CONTACT */
+  --fs-h1:clamp(2.25rem,7.6cqi,5.75rem);      /* level 1: main page statement */
+  --fs-h2:clamp(1.75rem,4.4cqi,3.25rem);      /* level 2: main section heading */
+  --fs-h2-close:clamp(2rem,6.6cqi,4.75rem);   /* level 2, large: closing / call-to-action statements */
+  --fs-h3:clamp(1.1rem,2.1cqi,1.45rem);       /* level 3: card and subsection headings */
+  --lh-h1:1.02;--lh-h2:1.06;--ls-h1:-.02em;--ls-h2:-.01em;
+  --fs-eyebrow:.72rem;--ls-eyebrow:.14em;     /* IBM Plex Mono labels, always uppercase */
+
+  /* layout and spacing */
+  --gutter:clamp(1rem,4cqi,3rem);             /* page horizontal padding */
+  --content-max:1240px;                       /* main content width */
+  --pad-x:max(var(--gutter),calc((100cqi - var(--content-max))/2)); /* gutter for full-width sections whose content is centred */
+  --section-y:clamp(2.75rem,6.5cqi,5rem);     /* section top / bottom spacing */
+
+  /* status colours derived from the palette (circuit gold) */
+  --warn:var(--s3);
+
   /* spacing, borders, motion */
   --hh:72px;                 /* global header height */
   --sp-1:.5rem;--sp-2:1rem;--sp-3:1.5rem;--sp-4:2.5rem;--sp-5:4rem;

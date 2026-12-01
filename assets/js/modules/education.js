@@ -1,29 +1,16 @@
 /* SHADOWBORN — Module 03 / Education: academic data, tables, semester accordion */
-(function(){
+SB.withData(['education'],function(__D){
 /* ===== CENTRALIZED DATA: edit here only ===== */
-const educationOverview={programme:'COMPUTER SCIENCE',major:'SOFTWARE ENGINEERING',gpa:'3.038',status:'UNDERGRADUATE / IN PROGRESS',institution:'ECU COLLEGE'};
-const schoolRecords=[['2013','STARTED GRADE 1.'],['2018','GRADE 5 SCHOLARSHIP EXAMINATION.'],['2024','GCE ORDINARY LEVELS COMPLETED.'],['2024','END OF SCHOOL LIFE.']];
-const scholarship={year:'2018',title:'GRADE 5 SCHOLARSHIP EXAMINATION',marks:147};
-const olResults={year:'2024',school:'PANNIPITIYA DHARMAPALA VIDYALAYA',technical:['Mathematics','Science','ICT'],
- subjects:[['Mathematics','A'],['Science','A'],['ICT','A'],['Commerce','A'],['Buddhism','A'],['History','A'],['Sinhala','B'],['English','B'],['Drama','C']]};
-const foundationProgrammes=[
- {title:'UNIVERSITY FOUNDATION OF SCIENCE (COMPUTING / IT)',code:'UFCN',period:'TRIMESTER 2, 2024',periodCode:'202402',modules:[
-  ['Communication Skills','COM210A','64.00','CR'],['Introductory Computing','CPT107A','82.00','HD'],['Introductory Mathematics','MTH104A','82.00','HD'],['Project Management','PMG100A','78.00','D']]},
- {title:'DIPLOMA OF SCIENCE (COMPUTING / IT)',code:'2CIT',period:'TRIMESTER 3, 2024',periodCode:'202403',modules:[
-  ['Workplace Communication - Employability','COM220','80.00','HD'],['Information Design','CPT100','88.00','HD'],['Introductory Programming','CPT101','91.00','HD'],['English Language Enhancement','ELE100','74.00','D']]}];
-const featuredModule='CPT101';
+const educationOverview=__D.education.overview;
+const schoolRecords=__D.education.schoolRecords;
+const scholarship=__D.education.scholarship;
+const olResults=__D.education.olResults;
+const foundationProgrammes=__D.education.foundationProgrammes;
+const featuredModule=__D.education.featuredModule;
 /* degree module: [code, name, status, mark, grade, credits]; use null for missing values */
-const degreeSemesters=[
- {label:'2025 / SEMESTER 1',modules:[['CSG1105','Applied Communications','Completed',62,'CR',15],['CSG1207','Systems and Database Design','Completed',72,'D',15],['CSI1101','Computer Security','Completed',54,'P',15],['MAT1252','Mathematics for Computing','Completed',74,'D',15]]},
- {label:'2025 / SEMESTER 2',modules:[['CSP1150','Programming Principles','Completed',71,'FI',0],['ENS1161','Computer Fundamentals','Completed',60,'CR',15],['GDI3202','Game Development','Completed',83,'HD',15],['SCI1125','Professional Science Essentials','Completed',65,'CR',15]]},
- {label:'2026 / SEMESTER 1',modules:[['CSI1241','Systems Analysis','Completed',66,'CR',15],['CSI2441','Applications Development','Completed',78,'D',15],['CSP1150','Programming Principles','Completed',88,'HD',15],['CSP2108','Introduction to Mobile Applications Development','Completed',85,'HD',15]]},
- {label:'2026 / SEMESTER 2',open:true,modules:[['CSI2312','Foundations of Software Engineering','Enrolled',86,'HD',15],['CSI2343','Object-oriented Analysis and Design','Enrolled',79,'D',15],['CSI3344','Distributed Systems','Enrolled',69,'CR',15],['CSP2104','Object-oriented Programming with C++','Enrolled',86,'HD',15]]},
- {label:'2026 / SUMMER SCHOOL',open:true,modules:[['GDI3300','Advanced Game Design','Completed',68,'CR',15]]},
- {label:'2027 / SUMMER SCHOOL',open:true,modules:[['CSG2341','Artificial Intelligence Techniques','Enrolled',null,null,null],['CSG2344','Project Methods and Professionalism','Enrolled',null,null,null]]}];
+const degreeSemesters=__D.education.degreeSemesters;
 /* Add courses here. certificate = image URL, link = certificate URL, date = completion date. Leave null until provided. */
-const additionalLearning=[
- {platform:'Udemy',title:'INTRO TO C PROGRAMMING FOR ASPIRING EMBEDDED DEVELOPERS',certificate:'assets/certificates/udemy-c-embedded-developers.jpg',date:null,link:null},
- {platform:'Udemy',title:'MASTERING MICROCONTROLLER: TIMERS, PWM, CAN, LOW POWER (MCU2)',certificate:'assets/certificates/udemy-microcontroller-mcu2.jpg',date:null,link:null}];
+const additionalLearning=__D.education.additionalLearning;
 /* Grade / status display config (text always shown; style differs by border pattern as well as colour) */
 const GRADE={HD:'hd',D:'d',CR:'cr',P:'p',FI:'fi',A:'a',B:'b',C:'c'};
 const STATUS={Completed:['co','✓ COMPLETED'],Enrolled:['en','◆ ENROLLED']};
@@ -84,4 +71,4 @@ const setAcc=(el,open)=>{el.classList.toggle('open',open);el.querySelector('.ab'
 $('#sems').addEventListener('click',ev=>{const b=ev.target.closest('.ab');if(b){const a=b.closest('.acc');setAcc(a,!a.classList.contains('open'))}});
 $('#openall').onclick=()=>document.querySelectorAll('.acc').forEach(a=>setAcc(a,true));
 $('#closeall').onclick=()=>document.querySelectorAll('.acc').forEach(a=>setAcc(a,false));
-})();
+});

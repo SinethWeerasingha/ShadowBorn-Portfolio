@@ -14,6 +14,9 @@
  /* link from the current page to a site-root-relative page (shorter sibling link inside modules/) */
  SB.link=function(p){return SB.root==='../'&&p.indexOf('modules/')===0?p.slice(8):SB.root+p};
  SB.pd=function(n){return String(n).padStart(2,'0')};
+ /* Admin API (Cloudflare Worker). Fill in once after deploying the worker, e.g. https://shadowborn-admin.<account>.workers.dev (no trailing slash).
+    Used by /admin/ and by ?preview=1 draft previews. Leave empty to disable both. See docs/ADMIN_PANEL_SETUP.md. */
+ SB.API='';
 
  SB.ROUTES={home:'index.html',explore:'explore.html',contact:'modules/module-08-contact.html'};
 

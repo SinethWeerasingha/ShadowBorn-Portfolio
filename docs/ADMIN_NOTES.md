@@ -1,9 +1,9 @@
-# ADMIN NOTES (private / owner use)
+# ADMIN NOTES
 
-There is no server-side admin dashboard in this static project yet. The owner-only tools that already existed are kept but hidden from visitors:
+The owner tools that used to be revealed with `?admin=1` were **removed as an access mechanism** (a query string is not authentication). Content and image management now happens in the real admin console at `/admin/`, protected by the three-step login described in `docs/ADMIN_PANEL_SETUP.md`.
 
-- **Owner mode:** open any page once with `?admin=1` (for example `modules/module-06-photography.html?admin=1`). This sets a flag in *that browser only*; `?admin=0` turns it off.
-- **Photography (Module 06):** in owner mode the MANAGE UPLOADS button appears. Uploaded certificates and photographs are stored in the browser (IndexedDB) and are never visible to visitors. SAVE FILE → move files into `assets/certificates/` or `assets/photography/<category>/` → GENERATE CONFIG → paste the output over `CERT_ASSETS` and `GALLERY_DATA` in `assets/js/modules/photography.js` → commit and push.
-- **Hobbies (Module 09):** in owner mode each image slot shows its asset status and a local "Preview image" button, and the "+ Add gameplay screenshot" tile appears. Real images: copy files into `assets/hobbies/f1/` and `assets/hobbies/pubg/` with the names in `docs/ASSET_GUIDE.md` and reload. To hide the UID or birthday, set `PUBG_PRIVACY.uid` / `PUBG_PRIVACY.birthday` to `false` in `assets/js/modules/hobbies.js`.
+What remains in the public code (hidden from visitors, never shown):
+- Photography: the browser-local upload / edit / reorder tools and "Generate config" (IndexedDB, only in the visitor's own browser). They are not reachable from the page any more; the console replaces them (gallery images are uploaded to the repository and listed in `data/photography.json`).
+- Hobbies: the local "Preview image" buttons and asset badges are hidden by CSS.
 
-The text of the removed public instruction blocks is kept in `docs/REMOVED_PUBLIC_INSTRUCTIONS.md`.
+The text of the instruction blocks removed earlier is kept in `docs/REMOVED_PUBLIC_INSTRUCTIONS.md`.

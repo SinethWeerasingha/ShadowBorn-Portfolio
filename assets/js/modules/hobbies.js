@@ -1,23 +1,9 @@
 /* SHADOWBORN — Module 09 / Hobbies: Formula 1 + PUBG Mobile content, image slots with local preview, lightbox */
-(function(){
+SB.withData(['hobbies'],function(D){
 /* ===== CENTRAL CONTENT CONFIG ===== */
 const im=(path,alt,cap,fit="cover",pos="50% 50%")=>({src:"",path,alt,cap,fit,pos,local:false});
 /* Set src to a published path or an image URL you may use. Empty src shows a placeholder. */
-const HOBBY_IMAGES={
-hamilton:im("assets/hobbies/f1/hamilton.jpg","Lewis Hamilton in a Mercedes Formula 1 setting","Lewis Hamilton / Mercedes era","cover","50% 25%"),
-mercedes:im("assets/hobbies/f1/mercedes-team.jpg","Mercedes-AMG Petronas F1 team car or garage","Mercedes-AMG Petronas F1 Team"),
-toto:im("assets/hobbies/f1/toto-wolff.jpg","Toto Wolff in a Mercedes team environment","Toto Wolff / Mercedes team environment","cover","50% 20%"),
-w11:im("assets/hobbies/f1/mercedes-w11.jpg","The 2020 Mercedes-AMG W11 Formula 1 car","Mercedes-AMG W11"),
-livery:im("assets/hobbies/f1/german-gp-2019-livery.jpg","Mercedes special livery at the 2019 German Grand Prix","2019 German Grand Prix special livery"),
-bgp2020:im("assets/hobbies/f1/british-gp-2020.jpg","Lewis Hamilton at the 2020 British Grand Prix","2020 British Grand Prix / final lap"),
-bgp2008:im("assets/hobbies/f1/british-gp-2008.jpg","Lewis Hamilton driving in the wet at the 2008 British Grand Prix","2008 British Grand Prix / wet conditions"),
-eng:im("assets/hobbies/f1/engineering.jpg","Technical detail of a Formula 1 car","F1 engineering / technology"),
-reg:im("assets/hobbies/f1/regulations.jpg","Close-up of an F1 engineering detail","Regulations / technical creativity"),
-race:im("assets/hobbies/f1/racecraft.jpg","Formula 1 cars racing through a corner","Driving styles / racecraft"),
-career:im("assets/hobbies/pubg/career-stats.png","PUBG Mobile career statistics screenshot","Career statistics screenshot","contain"),
-profile:im("assets/hobbies/pubg/profile.png","PUBG Mobile player profile screenshot","Player profile screenshot","contain"),
-gameplay1:im("assets/hobbies/pubg/gameplay-01.jpg","PUBG Mobile gameplay screenshot","Gameplay screenshot","contain")
-};
+const HOBBY_IMAGES=Object.fromEntries(D.hobbies.images.map(i=>[i.key,{src:"",path:i.path,alt:i.alt,cap:i.cap,fit:i.fit||"cover",pos:i.pos||"50% 50%",local:false}]));
 const F1_INTRO={eb:"01 / MOTORSPORT",h:"FORMULA 1. ENGINEERING AT 300 KM/H.",p:[
 "Formula 1 is more than watching cars race. What fascinates me is the engineering, strategy, creativity, and decision-making behind every result.",
 "I enjoy understanding why something happened: why a team won, why another lost, how a driver managed a situation, or how a small technical interpretation of the regulations can create a significant competitive advantage.",
@@ -36,12 +22,11 @@ const F1_INTERESTS={head:"THE REAL RACE IS HAPPENING BEHIND THE SCENES.",items:[
 {img:"eng",t:"Engineering & Innovation",d:"Small engineering decisions can create major differences in performance. I enjoy seeing how teams develop technologies, refine their cars, and find creative solutions within the regulations."},
 {img:"reg",t:"Regulations & Technical Creativity",d:"One of the most interesting parts of Formula 1 is how teams interpret the regulations. Sometimes a small opening in the rules can lead to a clever engineering solution that changes the competitive picture."},
 {img:"race",t:"Driving Styles & Racecraft",d:"Different drivers have different approaches to braking, cornering, overtaking, tyre management, and race situations. I enjoy comparing these approaches and understanding why a particular driver succeeds in a particular situation."}]};
-const PUBG_INTRO={eb:"02 / GAMING",h:"DROP IN. ADAPT. SURVIVE.",p:"PUBG Mobile is one of the games I enjoy playing. I like the combination of positioning, awareness, weapon selection, teamwork, and decision-making. Every match can develop differently, and adapting to the situation is part of the experience."};
-const PUBG_CAREER={name:"GraveWhisper",game:"PUBG Mobile",tier:"Conqueror",cycles:3,
-stats:[["Matches Played","1,052"],["Wins","335"],["Top 10","890"],["K/D Ratio","5.20"],["Eliminations","5,469"],["Headshot Rate","15.5%"]]};
-const PUBG_PROFILE={fields:[["Player Name","GraveWhisperl"],["UID","52225490557","uid"],["Level","63"],["Profile Badge","Lv.3"],["Clan / Crew","TRKARAKURT"],["Membership","Member"]],sections:["Season","History"],tags:["Rank Up","Squad","Lone Wolf","Casual"]};
-const PUBG_PREFERENCES=[["Seeking","Friends"],["Availability","Every Day – All Day"],["Usual Server","Asia"],["Birthday Info","11/21","birthday"],["Voice Chat Preference","Not specified"],["Role","Commander – Gunslinger"],["Preferred Firearms","M249"],["Preferred Modes","Ranked Classic"]];
-const PUBG_PRIVACY={uid:true,birthday:true}; /* set to false to hide */
+const PUBG_INTRO=D.hobbies.pubgIntro;
+const PUBG_CAREER=D.hobbies.pubgCareer;
+const PUBG_PROFILE=D.hobbies.pubgProfile;
+const PUBG_PREFERENCES=D.hobbies.pubgPreferences;
+const PUBG_PRIVACY=D.hobbies.privacy; /* set to false to hide */
 
 /* ===== RENDER ===== */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -80,4 +65,4 @@ lb.addEventListener("keydown",e=>{if(e.key==="ArrowRight")show(ix+1);if(e.key===
 
 /* Published images: files placed at the listed paths are detected automatically (no code edit needed). */
 Object.keys(HOBBY_IMAGES).forEach(k=>{const i=HOBBY_IMAGES[k],t=new Image();t.onload=()=>{if(!i.local&&!i.src){i.src=SB.url(i.path);refresh(k)}};t.src=SB.url(i.path)});
-})();
+});

@@ -95,7 +95,7 @@
     </div>
     <div class="send">
       <button class="btn" id="send" type="submit"><span>SEND PROJECT ENQUIRY</span><i class="spin" aria-hidden="true"></i></button>
-      <p>Prefer email? Contact me directly at <a href="mailto:sinethweerasingha2007@gmail.com">sinethweerasingha2007@gmail.com</a></p>
+      <p>Prefer email? Contact me directly at <a data-bind-href="contact.email" data-href-prefix="mailto:" href="mailto:sinethweerasingha2007@gmail.com" data-bind="contact.email">sinethweerasingha2007@gmail.com</a></p>
     </div>
     <div class="status" id="status" tabindex="-1" role="status" aria-live="polite" hidden>
       <h3 id="st-t"></h3><p id="st-m"></p>
@@ -108,15 +108,15 @@
   <p class="mo">SOCIAL / DIRECT CHANNELS</p>
   <h2 class="sh">FIND ME ELSEWHERE.</h2>
   <div class="grid">
-    <a class="card soc" href="https://www.instagram.com/scw_photography_sineth/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: photography and visual work (opens in a new tab)"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg><b>INSTAGRAM</b><span>Photography / Visual Work</span><em aria-hidden="true">↗</em></a>
-    <a class="card soc" href="https://www.instagram.com/lens.line_creations/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: Lens &amp; Lines Creations photography venture (opens in a new tab)"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg><b>LENS &amp; LINES</b><span>Photography Venture / Instagram</span><em aria-hidden="true">↗</em></a>
-    <a class="card soc" href="https://www.linkedin.com/in/sineth-weerasingha-9333993b9/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn: professional network (opens in a new tab)"><svg class="ic" aria-hidden="true"><use href="#i-in"/></svg><b>LINKEDIN</b><span>Professional Network</span><em aria-hidden="true">↗</em></a>
-    <a class="card soc" href="https://github.com/SinethWeerasingha" target="_blank" rel="noopener noreferrer" aria-label="GitHub: software and AI engineering projects (opens in a new tab)"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg><b>GITHUB</b><span>Software / AI Engineering Projects</span><em aria-hidden="true">↗</em></a>
-    <a class="card soc" href="mailto:sinethweerasingha2007@gmail.com" aria-label="Email: direct contact, opens your email app"><svg class="ic" aria-hidden="true"><use href="#i-ml"/></svg><b>EMAIL</b><span>Direct Contact</span><em aria-hidden="true">↗</em></a>
+    <a class="card soc" data-bind-href="contact.instagram" href="https://www.instagram.com/scw_photography_sineth/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: photography and visual work (opens in a new tab)"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg><b>INSTAGRAM</b><span>Photography / Visual Work</span><em aria-hidden="true">↗</em></a>
+    <a class="card soc" data-bind-href="contact.instagramLensLines" href="https://www.instagram.com/lens.line_creations/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: Lens &amp; Lines Creations photography venture (opens in a new tab)"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg><b>LENS &amp; LINES</b><span>Photography Venture / Instagram</span><em aria-hidden="true">↗</em></a>
+    <a class="card soc" data-bind-href="contact.linkedin" href="https://www.linkedin.com/in/sineth-weerasingha-9333993b9/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn: professional network (opens in a new tab)"><svg class="ic" aria-hidden="true"><use href="#i-in"/></svg><b>LINKEDIN</b><span>Professional Network</span><em aria-hidden="true">↗</em></a>
+    <a class="card soc" data-bind-href="contact.github" href="https://github.com/SinethWeerasingha" target="_blank" rel="noopener noreferrer" aria-label="GitHub: software and AI engineering projects (opens in a new tab)"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg><b>GITHUB</b><span>Software / AI Engineering Projects</span><em aria-hidden="true">↗</em></a>
+    <a class="card soc" data-bind-href="contact.email" data-href-prefix="mailto:" href="mailto:sinethweerasingha2007@gmail.com" aria-label="Email: direct contact, opens your email app"><svg class="ic" aria-hidden="true"><use href="#i-ml"/></svg><b>EMAIL</b><span>Direct Contact</span><em aria-hidden="true">↗</em></a>
   </div>
   <div class="direct" id="direct">
     <div><p class="mo">DIRECT CONTACT</p><h3>Sineth Weerasingha</h3><p class="sub">Undergraduate Computer Science Student<br>Software Engineering</p><p class="em">sinethweerasingha2007@gmail.com</p></div>
-    <div class="row"><button type="button" class="btn ghost" id="copy">COPY EMAIL</button><a class="btn" href="mailto:sinethweerasingha2007@gmail.com">SEND EMAIL</a></div>
+    <div class="row"><button type="button" class="btn ghost" id="copy">COPY EMAIL</button><a class="btn" data-bind-href="contact.email" data-href-prefix="mailto:" href="mailto:sinethweerasingha2007@gmail.com">SEND EMAIL</a></div>
   </div>
 </div></section>
 
@@ -135,11 +135,10 @@
   <p class="mo chan"><i aria-hidden="true"></i><code style="font:inherit">COMMUNICATION CHANNEL / OPEN</code></p>
   <h2>GOOD IDEAS START WITH A CONVERSATION.</h2>
   <p class="lead" style="margin:auto">Have something interesting in mind? Let’s talk.</p>
-  <div class="row"><a class="btn" href="#enquiry">START A PROJECT ENQUIRY</a><a class="btn ghost" href="https://github.com/SinethWeerasingha" target="_blank" rel="noopener noreferrer">VIEW GITHUB PROFILE<span class="sr" style="position:absolute;left:-9999px"> (opens in a new tab)</span></a></div>
+  <div class="row"><a class="btn" href="#enquiry">START A PROJECT ENQUIRY</a><a class="btn ghost" data-bind-href="contact.github" href="https://github.com/SinethWeerasingha" target="_blank" rel="noopener noreferrer">VIEW GITHUB PROFILE<span class="sr" style="position:absolute;left:-9999px"> (opens in a new tab)</span></a></div>
   <p class="mo" style="color:var(--olive)">OPEN TO IDEAS. READY TO BUILD.</p>
 </section>
 </main>
-<footer class="foot mo">SHADOWBORN / MODULE 08 / CONTACT</footer>
 </div>
 </div>
 <nav class="modnav" aria-label="Module navigation" data-modnav><a class="mn-prev" href="module-07-game-studio.html" rel="prev"><small>← Previous module</small><b>07 / GAME STUDIO</b></a><a class="mn-explore" href="../explore.html#module-08"><small>Explore</small><b>Silverstone circuit</b></a><a class="mn-home" href="../index.html"><small>Home</small><b>Landing page</b></a><a class="mn-next" href="module-09-hobbies.html" rel="next"><small>Next module →</small><b>09 / HOBBIES</b></a></nav>
@@ -147,8 +146,10 @@
 </div>
 <div class="m08"><div id="toast" role="status" aria-live="polite"></div></div>
 <script defer src="../assets/js/config.js"></script>
+<script defer src="../assets/js/data.js"></script>
 <script defer src="../assets/js/navigation.js"></script>
 <script defer src="../assets/js/preview.js"></script>
 <script defer src="../assets/js/modules/contact.js"></script>
+<script defer src="../assets/js/site.js"></script>
 </body>
 </html>

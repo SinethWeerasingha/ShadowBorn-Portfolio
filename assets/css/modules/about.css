@@ -2,18 +2,18 @@
    Module-specific styles only. Every rule is scoped under .about-view (the module wrapper is .m01.about-view).
    Colours and fonts come from tokens.css. Sizes use cqi / @container, so the Desktop/Mobile preview switch
    and real device widths behave identically. */
-.about-view{--ab-pad:clamp(16px,4cqi,48px);overflow-x:clip}
+.about-view{--ab-pad:var(--gutter);overflow-x:clip}
 .about-view img{max-width:100%;display:block}
 .about-view a{color:inherit;text-decoration:none}
-.about-view .wrap{max-width:1240px;margin:0 auto;padding:0 var(--ab-pad)}
-.about-view .mono{font:500 .72rem/1.5 var(--mf);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.about-view .wrap{max-width:var(--content-max);margin:0 auto;padding:0 var(--ab-pad)}
+.about-view .mono{font:500 var(--fs-eyebrow)/1.5 var(--mf);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;color:var(--mut)}
 .about-view .red{color:var(--red)}
-.about-view h1,.about-view h2,.about-view h3{font-family:var(--hf);text-transform:uppercase;line-height:1.02;letter-spacing:-.01em;margin:0}
-.about-view h2{font-size:clamp(1.9rem,5cqi,3.4rem);margin:.5rem 0 1.5rem;text-wrap:balance}
-.about-view h3{font-size:clamp(1.2rem,2.4cqi,1.6rem);line-height:1.15;margin:.4rem 0 .8rem}
+.about-view h1,.about-view h2,.about-view h3{font-family:var(--hf);text-transform:uppercase;line-height:var(--lh-h2);letter-spacing:var(--ls-h2);margin:0}
+.about-view h2{font-size:var(--fs-h2);margin:.5rem 0 1.5rem;text-wrap:balance}
+.about-view h3{font-size:var(--fs-h3);line-height:1.15;margin:.4rem 0 .8rem}
 .about-view h1:focus{outline:none}
 .about-view p{color:var(--mut);max-width:68ch;margin:0}
-.about-view section{padding:clamp(56px,9cqi,120px) 0;border-top:1px solid var(--line)}
+.about-view section{padding:var(--section-y) 0;border-top:1px solid var(--line)}
 .about-view .ab-main>section:first-child{border-top:0}
 .about-view .ctx{padding:18px var(--ab-pad);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;position:relative;z-index:2}
 .about-view .lnk{display:inline-block;font:500 .74rem var(--mf);letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--red);padding:4px 0;margin-top:6px;transition:.2s}
@@ -36,7 +36,7 @@
 
 /* hero */
 .about-view .ab-hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,5cqi,72px);align-items:center}
-.about-view .ab-hero h1{font-size:clamp(2.2rem,8cqi,5.6rem);margin:1rem 0 1.5rem;overflow-wrap:anywhere}
+.about-view .ab-hero h1{font-size:var(--fs-h1);line-height:var(--lh-h1);letter-spacing:var(--ls-h1);margin:1rem 0 1.5rem;overflow-wrap:anywhere}
 .about-view .ab-name{font:600 clamp(1rem,2cqi,1.3rem) var(--hf);color:var(--fg);margin-bottom:.3rem}
 .about-view .stmt{font:600 clamp(1.05rem,2cqi,1.35rem)/1.3 var(--hf);color:var(--fg);text-transform:uppercase;border-left:2px solid var(--red);padding-left:14px;margin:1.6rem 0 1rem;max-width:30ch}
 .about-view figure{margin:0}
@@ -110,7 +110,7 @@
 .about-view .snap dt{margin:0}.about-view .snap dd{margin:2px 0 0;font-weight:500;color:var(--fg)}
 
 /* closing */
-.about-view .close h2{font-size:clamp(2rem,7cqi,5rem)}
+.about-view .close h2{font-size:var(--fs-h2-close)}
 .about-view .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:32px 0}
 .about-view .act{display:block;padding:20px;border:1px solid var(--line);background:var(--surf);font:600 1rem var(--hf);color:var(--fg);transition:.22s var(--ease);min-height:64px}
 .about-view .act:hover{border-color:var(--red);transform:translateY(-3px)}

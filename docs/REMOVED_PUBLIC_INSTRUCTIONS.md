@@ -1,6 +1,6 @@
 # REMOVED PUBLIC INSTRUCTIONS (kept for reference)
 
-These owner/developer blocks were removed from the public pages. Their logic still exists (Photography manage mode, Hobbies local preview). They are revealed only in owner mode: open any page once with `?admin=1` (turn off with `?admin=0`).
+These owner/developer blocks were removed from the public pages. Their logic still exists in the code but is hidden (see ADMIN_NOTES.md).
 
 ## Module 01 old top row
 

@@ -1,0 +1,38 @@
+{
+  "games": [
+    {
+      "id": "grid-fall",
+      "title": "GRID-FALL",
+      "category": "STRATEGY / TOWER DEFENSE",
+      "description": "An interactive strategy game focused on tactical decisions, positioning, and defending against incoming threats.",
+      "playUrl": "https://sinethweerasingha.github.io/Grid-Fall/",
+      "repositoryUrl": "https://github.com/SinethWeerasingha/Grid-Fall",
+      "featured": true,
+      "initial": true,
+      "art": "grid",
+      "playLabel": "PLAY GRID-FALL"
+    },
+    {
+      "id": "last-signal",
+      "title": "LAST SIGNAL",
+      "category": "ACTION / SURVIVAL",
+      "description": "An interactive survival experience where atmosphere, gameplay, and player decisions come together.",
+      "playUrl": "https://sinethweerasingha.github.io/Last-Signal/",
+      "repositoryUrl": "https://github.com/SinethWeerasingha/Last-Signal",
+      "featured": true,
+      "art": "signal",
+      "playLabel": "PLAY LAST SIGNAL"
+    },
+    {
+      "id": "iron-front",
+      "title": "IRON FRONT",
+      "category": "WWII / MILITARY GAME",
+      "description": "A military-themed game project exploring battlefield gameplay and combat-oriented experiences.",
+      "playUrl": "https://sinethweerasingha.github.io/Iron-front/",
+      "repositoryUrl": "https://github.com/SinethWeerasingha/Iron-front",
+      "featured": true,
+      "art": "front",
+      "playLabel": "PLAY IRON FRONT"
+    }
+  ]
+}

@@ -1,12 +1,8 @@
 /* SHADOWBORN — Module 07 / Game Studio: game library, embedded player (reload, fullscreen, new tab, failure handling) */
-(function(){
+SB.withData(['games'],function(D){
 "use strict";
 /* ---------- Central configuration: add new games here only ---------- */
-const GAMES=[
- {id:"grid-fall",title:"GRID-FALL",category:"STRATEGY / TOWER DEFENSE",description:"An interactive strategy game focused on tactical decisions, positioning, and defending against incoming threats.",playUrl:"https://sinethweerasingha.github.io/Grid-Fall/",repositoryUrl:"https://github.com/SinethWeerasingha/Grid-Fall",featured:true,initial:true,art:"grid",playLabel:"PLAY GRID-FALL"},
- {id:"last-signal",title:"LAST SIGNAL",category:"ACTION / SURVIVAL",description:"An interactive survival experience where atmosphere, gameplay, and player decisions come together.",playUrl:"https://sinethweerasingha.github.io/Last-Signal/",repositoryUrl:"https://github.com/SinethWeerasingha/Last-Signal",featured:true,art:"signal",playLabel:"PLAY LAST SIGNAL"},
- {id:"iron-front",title:"IRON FRONT",category:"WWII / MILITARY GAME",description:"A military-themed game project exploring battlefield gameplay and combat-oriented experiences.",playUrl:"https://sinethweerasingha.github.io/Iron-front/",repositoryUrl:"https://github.com/SinethWeerasingha/Iron-front",featured:true,art:"front",playLabel:"PLAY IRON FRONT"}
-];
+const GAMES=D.games.games;
 const DEBUG_MODE=false; /* set to true to log player state to the console */
 const LOAD_TIMEOUT=15000;
 const log=(...a)=>{if(DEBUG_MODE)console.log("[GAME STUDIO]",...a)};
@@ -53,7 +49,7 @@ class GameRenderer{
   const box=$("#cards");box.replaceChildren();
   this.m.games.forEach(g=>{
    box.append(h("article",{class:"card","data-id":g.id},
-    h("div",{class:"art"},this.art(g.art)),
+    h("div",{class:"art"},g.thumbnail&&/^assets\//.test(g.thumbnail)?h("img",{src:SB.url(g.thumbnail),alt:g.title+" thumbnail",loading:"lazy"}):this.art(g.art)),
     h("div",{class:"cb"},
      h("div",{class:"mono",text:g.category}),h("h3",{text:g.title}),h("p",{text:g.description}),
      h("span",{class:"mono live",text:"LIVE GAME"}),
@@ -69,7 +65,7 @@ class GameRenderer{
  update(g){
   document.querySelectorAll(".card").forEach(c=>c.setAttribute("aria-current",String(c.dataset.id===g.id)));
   document.querySelectorAll("[data-pick]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.pick===g.id)));
-  $("#iCat").textContent=g.category;$("#iTitle").textContent=g.title;$("#iDesc").textContent=g.description;
+  $("#iCat").textContent=g.category;$("#iTitle").textContent=g.title;$("#iDesc").textContent=g.description;{const old=$("#iShots");old&&old.remove();if(Array.isArray(g.screenshots)&&g.screenshots.length){const row=h("div",{id:"iShots",class:"shots"});g.screenshots.filter(s=>/^assets\//.test(s)).forEach(s=>row.append(h("img",{src:SB.url(s),alt:g.title+" screenshot",loading:"lazy"})));$("#iDesc").after(row)}}
   $("#iSrc").href=g.repositoryUrl;
   const p=$("#iPlay");p.href=g.playUrl;p.textContent=g.playUrl;
   const r=$("#iRepo");r.href=g.repositoryUrl;r.textContent=g.repositoryUrl;
@@ -174,4 +170,4 @@ document.addEventListener("keydown",e=>{
  if(e.key==="Escape"){player.togglePicker(false);if(frame.classList.contains("immersive"))setImmersive(false);return}
  const n=parseInt(e.key,10);if(n>=1&&n<=mgr.games.length&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))mgr.select(mgr.games[n-1].id);
 });
-})();
+});

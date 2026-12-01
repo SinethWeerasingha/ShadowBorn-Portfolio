@@ -1,15 +1,15 @@
 /* SHADOWBORN — Module 06 / Photography: certificate archive, gallery, IndexedDB uploads, lightbox, edit / delete / reorder */
-(function(){
+SB.withData(['photography'],function(D){
 /* ===== CONFIGURATION — edit these for the published portfolio ===== */
 /* Paths below are SITE-ROOT relative; SB.url() makes them work from modules/. */
 const CERT_ROOT='assets/certificates/',PHOTO_ROOT='assets/photography/';
 const CERT_DIR=SB.url(CERT_ROOT);
 const CERT_AUTO=false; // true = assume CERT_DIR + each record's filename exists for every certificate (skips detection)
 const CERT_PROBE=['pdf']; // extensions looked for automatically in assets/certificates/ (e.g. ['pdf','jpg'])
-const CERT_ASSETS={ /* '35awards_751_en.pdf':'assets/certificates/35awards_751_en.pdf', */ };
+const CERT_ASSETS=D.photography.certificateAssets||{};
 /* Published photographs live in assets/photography/<category-folder>/ */
 const CAT_DIR={'PORTRAITS':'portraits','EVENTS':'events','BIRTHDAYS':'birthdays','AUTOMOTIVE':'automotive','WILDLIFE & NATURE':'wildlife','CONCEPTUAL':'conceptual','OTHER':'other'};
-const GALLERY_DATA=[ /* {src:'assets/photography/portraits/portrait-01.jpg',title:'Title',cat:'PORTRAITS',cap:'',date:'2025-01-31',loc:''}, */ ];
+const GALLERY_DATA=D.photography.gallery;
 const CATS=['PORTRAITS','EVENTS','BIRTHDAYS','AUTOMOTIVE','WILDLIFE & NATURE','CONCEPTUAL','OTHER'];
 
 /* ===== CERTIFICATE DATA (metadata only; attachments live in CERT_ASSETS / IndexedDB) ===== */
@@ -78,7 +78,7 @@ render(){const f=FilterManager.s.cf,list=CERTIFICATE_DATA.filter(c=>f==='all'||(
 /* ===== GALLERY ===== */
 const meta=p=>[fmt(p.date),p.loc].filter(Boolean).join(' · ');
 const GalleryManager={cur:null,
-items(){return[...GALLERY_DATA.map((g,i)=>({...g,id:'p'+i,url:SB.url(g.src),pub:1})),...L.photo]},
+items(){return[...GALLERY_DATA.map((g,i)=>({...g,id:'p'+i,url:SB.url(g.src),pub:1,title:(g.featured?'★ ':'')+g.title})),...L.photo]},
 save(p){const{url,pub,...r}=p;return LocalFileStorage.put('photo',r).catch(()=>toast('Could not persist change.'))},
 async add(files){const cat=$('#uc').value;let n=0;for(const f of files){const v=chk(f,IMG,25);if(v){toast(`${f.name}: ${v}`);continue}
  const r={id:(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+n),blob:retype(f),name:f.name,title:f.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' '),cat,cap:'',date:'',loc:'',ord:Date.now()+n++};
@@ -122,4 +122,4 @@ $('#gen').onclick=()=>{const c=Object.entries(L.cert).map(([f,r])=>`  '${f}':'${
  FilterManager.chips($('#cc'),[['all','All'],['2023','2023'],['2024','2024'],['2025','2025'],['2026','2026'],['ind','Individual Awards'],['ann','Annual Certificates']],'cf',()=>CertificateManager.render());
  FilterManager.chips($('#gc'),[['ALL WORK','ALL WORK'],...CATS.map(c=>[c,c])],'gf',()=>GalleryManager.render());
  CertificateManager.render();GalleryManager.render();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}})();
-})();
+});

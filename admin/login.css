@@ -1,0 +1,27 @@
+/* SHADOWBORN admin — sign-in page (shares tokens.css with the public site) */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--bf);display:grid;place-items:center;padding:24px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;background-position:center}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 0,var(--bg) 70%);pointer-events:none}
+.lg{position:relative;width:min(440px,100%);display:grid;gap:20px}
+.lg-brand{display:flex;flex-direction:column;gap:2px}.lg-brand b{font:700 22px var(--hf);letter-spacing:.14em}.lg-brand span{font:500 10px var(--mf);letter-spacing:.22em;color:var(--red)}
+.lg-card{background:var(--surf);border:1px solid var(--line);border-top:2px solid var(--red);padding:28px 26px;display:grid;gap:14px}
+.steps{list-style:none;display:flex;gap:6px;margin:0;padding:0}
+.steps li{flex:1;display:flex;align-items:center;gap:8px;font:500 10px var(--mf);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding-bottom:10px;border-bottom:2px solid var(--line)}
+.steps i{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border:1px solid var(--line);border-radius:50%;font-size:10px}
+.steps li.on{color:var(--fg);border-color:var(--red)}.steps li.on i{background:var(--red);border-color:var(--red);color:#fff}
+.steps li.done{color:var(--olive);border-color:var(--olive)}.steps li.done i{background:var(--olive);border-color:var(--olive);color:#fff}
+h1{margin:6px 0 0;font:700 1.7rem/1.1 var(--hf);text-transform:uppercase;letter-spacing:-.01em}
+.sub{margin:0;color:var(--mut);font-size:.95rem}
+.msg{padding:10px 12px;border:1px solid var(--red);border-left-width:3px;background:color-mix(in srgb,var(--red) 10%,transparent);font:500 12px/1.5 var(--mf)}
+.msg.ok{border-color:var(--olive);background:color-mix(in srgb,var(--olive) 12%,transparent)}
+label{display:grid;gap:6px;font:500 11px var(--mf);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+input{font:500 1.5rem var(--mf);letter-spacing:.4em;text-align:center;background:var(--bg);color:var(--fg);border:1px solid var(--line);padding:12px;width:100%}
+input:focus{outline:2px solid var(--red);outline-offset:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border:1px solid var(--red);background:var(--red);color:#fff;font:600 12px var(--mf);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;width:100%;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}.btn.ghost:hover{border-color:var(--red)}
+.qr{display:grid;place-items:center;background:#fff;padding:10px;border:1px solid var(--line);width:max-content;margin:0 auto}.qr img{display:block;width:200px;height:200px}
+.key{font:500 13px var(--mf);letter-spacing:.12em;text-align:center;color:var(--fg);word-break:break-all;border:1px dashed var(--line);padding:8px}
+.row{display:grid;gap:10px}
+.lg-foot{margin:0;font:500 11px/1.7 var(--mf);letter-spacing:.06em;color:var(--mut);text-align:center}.lg-foot a{color:var(--fg)}
+.small{font:500 11px/1.6 var(--mf);color:var(--mut)}

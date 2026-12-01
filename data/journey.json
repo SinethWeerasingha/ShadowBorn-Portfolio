@@ -1,0 +1,152 @@
+{
+  "entries": [
+    {
+      "number": "01",
+      "date": "21 NOVEMBER 2007",
+      "category": "PERSONAL / ORIGIN",
+      "title": "THE BEGINNING",
+      "description": "Born on 21 November 2007.",
+      "id": "ORIGIN / 001",
+      "kind": "origin"
+    },
+    {
+      "number": "02",
+      "date": "2013",
+      "category": "ACADEMIC / SCHOOL",
+      "title": "THE FIRST STEPS",
+      "description": "Started Grade 1 at Pannipitiya Dharmapala Vidyalaya.",
+      "id": "EDUCATION / 002",
+      "record": {
+        "stage": "SCHOOL FOUNDATION",
+        "lines": [
+          "Pannipitiya Dharmapala Vidyalaya",
+          "Started Grade 1 in 2013."
+        ]
+      }
+    },
+    {
+      "number": "03",
+      "date": "2018",
+      "category": "ACADEMIC / ACHIEVEMENT",
+      "title": "GRADE 5 SCHOLARSHIP EXAMINATION",
+      "description": "Scored 147 marks in the Grade 5 Scholarship Examination.",
+      "id": "ACHIEVEMENT / 003",
+      "big": true,
+      "result": {
+        "type": "marks",
+        "value": "147"
+      },
+      "record": {
+        "stage": "GRADE 5 SCHOLARSHIP",
+        "lines": []
+      }
+    },
+    {
+      "number": "04",
+      "date": "2024",
+      "category": "ACADEMIC / ACHIEVEMENT",
+      "title": "GCE ORDINARY LEVELS",
+      "description": "Completed the GCE Ordinary Level examination with the following results:",
+      "id": "ACADEMIC MILESTONE / 004",
+      "big": true,
+      "result": {
+        "type": "grades",
+        "g": [
+          [
+            "A",
+            6
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "C",
+            1
+          ]
+        ]
+      },
+      "record": {
+        "stage": "GCE ORDINARY LEVELS",
+        "lines": []
+      }
+    },
+    {
+      "number": "05",
+      "date": "2024",
+      "category": "PERSONAL / TRANSITION",
+      "title": "THE END OF A CHAPTER.",
+      "description": "Completed my school journey, marking the transition from school life towards higher education.",
+      "id": "TRANSITION / 005",
+      "kind": "transition"
+    },
+    {
+      "number": "06",
+      "date": "2024",
+      "category": "ACADEMIC / HIGHER EDUCATION",
+      "title": "A NEW CHAPTER BEGINS.",
+      "description": "Joined ECU College, beginning a new chapter in my academic journey.",
+      "id": "HIGHER EDUCATION / 006"
+    },
+    {
+      "number": "07",
+      "date": "2025",
+      "category": "ACADEMIC / ACHIEVEMENT",
+      "title": "FOUNDATION IN SCIENCE COMPLETED",
+      "description": "Completed the Foundation in Science programme in Computing / IT.",
+      "id": "ACADEMIC ACHIEVEMENT / 007",
+      "big": true,
+      "result": {
+        "type": "grades",
+        "g": [
+          [
+            "HD",
+            5
+          ],
+          [
+            "D",
+            2
+          ],
+          [
+            "CR",
+            1
+          ]
+        ]
+      },
+      "record": {
+        "stage": "FOUNDATION IN SCIENCE",
+        "lines": [
+          "Computing / IT."
+        ]
+      }
+    },
+    {
+      "number": "08",
+      "date": "PRESENT",
+      "category": "ACADEMIC / UNDERGRADUATE",
+      "title": "THE DEGREE JOURNEY.",
+      "description": "Currently pursuing a degree in Computer Science, majoring in Software Engineering.",
+      "id": "CURRENT STATUS / 008",
+      "big": true,
+      "current": true,
+      "status": "IN PROGRESS",
+      "result": {
+        "type": "degree",
+        "rows": [
+          [
+            "PROGRAMME",
+            "COMPUTER SCIENCE"
+          ],
+          [
+            "MAJOR",
+            "SOFTWARE ENGINEERING"
+          ],
+          [
+            "CURRENT GPA",
+            "3.038"
+          ]
+        ]
+      }
+    }
+  ]
+}

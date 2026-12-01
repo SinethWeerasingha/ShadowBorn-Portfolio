@@ -49,13 +49,13 @@
     <section class="hero" aria-labelledby="h-hero">
       <p class="mono">Module 04 // Career status / Creative venture</p>
       <h1 id="h-hero">The career is <em>still loading.</em></h1>
-      <p class="lede"><strong>Currently an undergraduate. No formal professional experience yet.</strong> But I’m already learning, creating, and building something of my own.</p>
+      <p class="lede"><strong data-bind="work.status.intro">Currently an undergraduate. No formal professional experience yet.</strong> <span data-bind="work.status.introRest">But I’m already learning, creating, and building something of my own.</span></p>
       <div class="load" role="img" aria-label="Career loading indicator"><span></span></div>
       <dl class="gl meta">
-        <div class="hot"><dt class="mono">Current status</dt><dd>Undergraduate</dd></div>
-        <div class="hot"><dt class="mono">Professional experience</dt><dd>Not started</dd></div>
-        <div><dt class="mono">Current venture</dt><dd>Lens &amp; Lines Creations</dd></div>
-        <div><dt class="mono">Industry</dt><dd>Photography / Creative services</dd></div>
+        <div class="hot"><dt class="mono">Current status</dt><dd data-bind="work.status.currentStatus">Undergraduate</dd></div>
+        <div class="hot"><dt class="mono">Professional experience</dt><dd data-bind="work.status.professionalExperience">Not started</dd></div>
+        <div><dt class="mono">Current venture</dt><dd data-bind="work.status.currentVenture">Lens &amp; Lines Creations</dd></div>
+        <div><dt class="mono">Industry</dt><dd data-bind="work.status.industry">Photography / Creative services</dd></div>
       </dl>
       <a class="mono cue" href="#s01">Scroll ↓ Current status</a>
     </section>
@@ -168,10 +168,10 @@
     </section>
   </main>
 
-  <footer>
+  <div class="closing-note">
     <p>I haven’t started my professional career yet. But I’m already learning, creating, and building something of my own.</p>
     <span class="mono">Shadowborn // Module 04 // Work</span>
-  </footer>
+  </div>
 </div>
 </div>
 <nav class="modnav" aria-label="Module navigation" data-modnav><a class="mn-prev" href="module-03-education.html" rel="prev"><small>← Previous module</small><b>03 / EDUCATION</b></a><a class="mn-explore" href="../explore.html#module-04"><small>Explore</small><b>Silverstone circuit</b></a><a class="mn-home" href="../index.html"><small>Home</small><b>Landing page</b></a><a class="mn-next" href="module-05-engineering-lab.html" rel="next"><small>Next module →</small><b>05 / ENGINEERING LAB</b></a></nav>
@@ -179,8 +179,11 @@
 </div>
 
 <script defer src="../assets/js/config.js"></script>
+<script defer src="../assets/js/data.js"></script>
 <script defer src="../assets/js/navigation.js"></script>
 <script defer src="../assets/js/preview.js"></script>
+<script defer src="../assets/js/modules/work.js"></script>
 <script defer src="../assets/js/interactions.js"></script>
+<script defer src="../assets/js/site.js"></script>
 </body>
 </html>

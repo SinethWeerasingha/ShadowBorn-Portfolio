@@ -7,18 +7,19 @@
 .m08 .frame{container-type:inline-size;background:var(--bg);margin:0 auto;max-width:100%;min-height:100vh;overflow-x:clip;transition:max-width .3s}
 .m08 .skip{position:absolute;left:-999px;top:8px;background:var(--red);color:#fff;padding:8px 14px;z-index:40;font:12px var(--mf)}
 .m08 .skip:focus{left:8px}
-.m08 .mo{font:500 12px/1.4 var(--mf);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.m08 .mo{font:500 var(--fs-eyebrow)/1.4 var(--mf);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;color:var(--mut)}
 @keyframes pl{70%{box-shadow:0 0 0 7px transparent}}
-.m08 .w{max-width:1120px;margin:auto}
-.m08 .sec{padding:clamp(48px,10cqi,100px) clamp(16px,5cqi,56px)}
+.m08 .w{max-width:var(--content-max);margin:auto}
+.m08 .sec{padding:var(--section-y) var(--gutter)}
 .m08 .sec.alt{background:var(--surf);border-block:1px solid var(--line)}
-.m08 h1,.m08 h2,.m08 h3{font-family:var(--hf);line-height:1.05}
-.m08 h2.sh{font-size:clamp(1.9rem,6cqi,3.6rem);letter-spacing:-.01em;margin:10px 0 14px}
+.m08 h1,.m08 h2,.m08 h3{font-family:var(--hf);line-height:var(--lh-h2)}
+.m08 h1,.m08 h2{text-transform:uppercase}
+.m08 h2.sh{font-size:var(--fs-h2);letter-spacing:var(--ls-h2);margin:10px 0 14px}
 .m08 .sub{max-width:62ch;color:var(--mut)}
 .m08 .hero{position:relative;padding-top:clamp(56px,12cqi,120px);background:radial-gradient(60% 70% at 85% 0,var(--glow),transparent),linear-gradient(90deg,color-mix(in srgb,var(--line) 45%,transparent) 1px,transparent 1px) 0 0/72px 100%}
-.m08 .mega{font-size:clamp(3.2rem,17cqi,10.5rem);font-weight:700;letter-spacing:-.03em;margin:14px 0 4px;color:transparent;-webkit-text-stroke:1.5px var(--fg);animation:in .9s both}
+.m08 .mega{font-size:var(--fs-display);font-weight:700;letter-spacing:var(--ls-h1);margin:14px 0 4px;color:transparent;-webkit-text-stroke:1.5px var(--fg);animation:in .9s both}
 @keyframes in{from{opacity:0;transform:translateY(18px)}}
-.m08 .hl{font-size:clamp(1.9rem,6.4cqi,4.3rem);font-weight:700;letter-spacing:-.015em;max-width:15ch;margin:26px 0 20px}
+.m08 .hl{font-size:var(--fs-h2-close);font-weight:700;letter-spacing:var(--ls-h2);max-width:15ch;margin:26px 0 20px}
 .m08 .hl em{font-style:normal;color:var(--red)}
 .m08 .lead{font-size:clamp(1rem,2.2cqi,1.2rem);max-width:60ch;color:var(--mut)}
 .m08 .bio{display:inline-block;margin:26px 0 30px;padding:10px 14px;border-left:3px solid var(--olive);background:var(--surf);font:500 13px var(--mf);color:var(--fg)}
@@ -86,7 +87,7 @@
 .m08 .close::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,var(--glow) 50%,transparent 55%) 0 0/100% 200%;animation:scan 7s linear infinite;pointer-events:none}
 @keyframes scan{to{background-position:0 -200%}}
 .m08 .close>*{position:relative;z-index:1}
-.m08 .close h2{font-size:clamp(2rem,8.2cqi,5.6rem);font-weight:700;letter-spacing:-.02em;max-width:16ch;margin:20px auto}
+.m08 .close h2{font-size:var(--fs-h2-close);font-weight:700;letter-spacing:var(--ls-h1);max-width:16ch;margin:20px auto}
 .m08 .close .row{justify-content:center;margin:30px 0}
 .m08 .chan{display:inline-flex;align-items:center;gap:9px}
 .m08 .chan i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pl 1.6s infinite;box-shadow:0 0 0 0 var(--red)}
