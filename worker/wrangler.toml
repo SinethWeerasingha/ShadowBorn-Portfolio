@@ -7,7 +7,7 @@ compatibility_date = "2024-11-01"
 
 [[kv_namespaces]]
 binding = "ADMIN_KV"
-id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"      # wrangler kv namespace create ADMIN_KV
+id = "04781981e206424da77bb9360f434689"     # wrangler kv namespace create ADMIN_KV
 
 [vars]
 REPO_OWNER = "SinethWeerasingha"
