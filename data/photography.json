@@ -3,7 +3,7 @@
     {
       "src": "assets/photography/conceptual/20261214_122320.jpg",
       "title": "Sacred Silhouettes",
-      "cat": "PORTRAITS",
+      "cat": "OTHER",
       "cap": "A timeless view through the eaves. Capturing the serene grandeur of the Temple of the Sacred Tooth Relic (Sri Dalada Maligawa), framed by traditional Kandyan roof tiles and carved stone pillars, with the octagonal Patthirippuwa and Buddhist flags standing tall beneath a moody, dramatic sky. peaceful perspective overlooking Kandy Lake.\n",
       "date": "2027/12/14",
       "loc": "Temple of the Sacred Tooth Relic (Sri Dalada Maligawa)",
@@ -12,9 +12,36 @@
     {
       "src": "assets/photography/conceptual/20261214_121417.jpg",
       "title": "Architectural Pathways",
-      "cat": "PORTRAITS",
+      "cat": "OTHER",
       "cap": "A symphony of white and shadow. Showcasing the iconic design of the Temple of the Sacred Tooth Relic (Sri Dalada Maligawa), from the sculpted curves of the Walakulu Bamma cloud wall and colorful Buddhist flags to the iron-gated arches guiding pilgrims toward the sacred Patthirippuwa beneath a brooding sky. Elevated perspective down the temple passage.",
       "date": "2027/12/14",
+      "loc": "Temple of the Sacred Tooth Relic (Sri Dalada Maligawa)",
+      "featured": false
+    },
+    {
+      "src": "assets/photography/conceptual/20261214_114346.jpg",
+      "title": "Leading Lines",
+      "cat": "OTHER",
+      "cap": "A journey in stone and spirit. Showcasing the timeless entrance to the Temple of the Sacred Tooth Relic (Sri Dalada Maligawa), from the weathered ancient stone wall and paved walkway to the iconic Walakulu Bamma cloud wall, fluttering Buddhist flags, and hillside backdrop beneath a brooding, dramatic sky. Elevated perspective guiding the eye toward the sanctuary.",
+      "date": "2026/12/14",
+      "loc": "Temple of the Sacred Tooth Relic (Sri Dalada Maligawa)",
+      "featured": false
+    },
+    {
+      "src": "assets/photography/conceptual/20261215_062614.jpg",
+      "title": "Monuments of Faith",
+      "cat": "OTHER",
+      "cap": "A serene vision in white. Capturing the monumental presence of the sacred Ruwanwelisaya Maha Seya, framed by rows of white devotional cloths tied in quiet prayer along the iron fence, with the intricate shrine and towering spire rising gently into a soft, overcast morning sky. 📸 low-angle perspective looking up toward the dome.",
+      "date": "2026/12/14",
+      "loc": "Ruwanwelisaya Maha Seya",
+      "featured": false
+    },
+    {
+      "src": "assets/photography/conceptual/20261214_114820.jpg",
+      "title": "Timeless Heritage",
+      "cat": "OTHER",
+      "cap": "A tranquil glimpse into history. Capturing the full grandeur of the Temple of the Sacred Tooth Relic (Sri Dalada Maligawa) complex, from the wooden-pillared Audience Hall (Magul Maduwa) and lush green courtyard to the gleaming golden canopy rising against a dramatic, cloud-filled sky. 📸 serene perspective across the sacred grounds.",
+      "date": "2026/12/14",
       "loc": "Temple of the Sacred Tooth Relic (Sri Dalada Maligawa)",
       "featured": false
     }
