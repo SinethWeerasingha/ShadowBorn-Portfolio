@@ -44,6 +44,42 @@
       "date": "2026/12/14",
       "loc": "Temple of the Sacred Tooth Relic (Sri Dalada Maligawa)",
       "featured": false
+    },
+    {
+      "src": "assets/photography/portraits/Slide245.jpg",
+      "title": "Beyond the Wire",
+      "cat": "PORTRAITS",
+      "cap": "A quiet moment of intensity. Capturing a raw, piercing gaze framed through the diamond patterns of a green chain-link fence, from the crisp white collar and thoughtful hand resting against the mesh to the soft hint of greenery peeking into the frame. 📸 intimate close-up perspective through natural framing.",
+      "date": "",
+      "loc": "Dharmapala Vidyalaya Pannipitiya ",
+      "featured": false
+    },
+    {
+      "src": "assets/photography/portraits/Slide609.jpg",
+      "title": "Street Serenade",
+      "cat": "PORTRAITS",
+      "cap": "A timeless blend of charm and grit. Capturing a candid, sunlit portrait framed over the weathered chrome and vintage lines of a parked motorcycle, pairing the vibrant floral top and effortless pose with the soft, dreamy bokeh of colonial street architecture behind her. 📸 crisp shallow-depth perspective from the front.",
+      "date": "",
+      "loc": "Chatham Street ",
+      "featured": false
+    },
+    {
+      "src": "assets/photography/portraits/Slide619.jpg",
+      "title": "Golden Hour Focus",
+      "cat": "PORTRAITS",
+      "cap": "A relaxed moment behind the lens. Capturing a candid portrait along a cobblestone lane, leaning against a weathered wooden pillar with camera in hand, framed by warm colonial arches, fluttering international flags, and soft depth-of-field receding into the city street. 📸 effortless street-style perspective.\n\n📸 Canon R50\n🎨 Lightroom Edited",
+      "date": "",
+      "loc": "Chatham Street",
+      "featured": false
+    },
+    {
+      "src": "assets/photography/portraits/Slide610.jpg",
+      "title": "Urban Perspective",
+      "cat": "PORTRAITS",
+      "cap": "A bold play on leading lines. Capturing a striking over-the-shoulder glance guided straight up by the blurred yellow-and-black caution tape, contrasting the vibrant floral top and crisp denim against the textured stone facade and the soft blur of a classic red tuk-tuk on the street behind her. 📸 dynamic low-angle perspective using foreground framing.\n\n📸 Canon R50\n🎨 Lightroom Edited",
+      "date": "",
+      "loc": "",
+      "featured": false
     }
   ],
   "certificateAssets": {}
